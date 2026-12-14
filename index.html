@@ -1,328 +1,1175 @@
 <!DOCTYPE html>
-<html lang="de" class="scroll-smooth">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rainer Wülling | Senior Data Analyst & BI Architect</title>
-  <meta name="description" content="Portfolio von Rainer Wülling – Senior Data Analyst & BI Architect. Operational Analytics, Predictive Modeling und End-to-End Data Pipelines." />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
-          }
-        }
+  <title>Rainer Wülling | Data Analyst &amp; Validation Engineer</title>
+  <meta name="description" content="Rainer Wülling – Data Analyst & Validation Engineer (Dipl.-Ing. FH). Python, SQL, AWS, Power BI, UDS/OBD Diagnostics & Root Cause Analysis." />
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #111827;
+      --bg-card: #162033;
+      --bg-card-hover: #1c2942;
+      --border-color: rgba(56, 189, 248, 0.18);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-cyan-glow: rgba(56, 189, 248, 0.25);
+      --accent-amber: #f59e0b;
+      --radius: 12px;
+      --transition: 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    a:hover {
+      color: #7dd3fc;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active {
+      background: var(--accent-cyan);
+      color: #0b1120;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 96px 0 88px;
+      border-bottom: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .hero-bg-svg {
+      position: absolute;
+      right: -40px;
+      bottom: 10px;
+      width: 780px;
+      max-width: 92vw;
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent-cyan);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      color: var(--accent-cyan);
+    }
+
+    .hero p.subtitle {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+      max-width: 660px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--accent-cyan);
+      color: #0b1120;
+      box-shadow: 0 4px 20px var(--accent-cyan-glow);
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      color: #0b1120;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-cyan);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.45rem;
+      color: var(--text-primary);
+    }
+
+    .stat-item span {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* General Sections */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-alt {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 46px;
+    }
+
+    .section-kicker {
+      color: var(--accent-cyan);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+    }
+
+    /* Domain Expertise Grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-cyan);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.7);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    /* Interactive Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      border-left: 2px solid rgba(56, 189, 248, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .timeline-item:hover,
+    .timeline-item.open {
+      background: var(--bg-card-hover);
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -35px;
+      top: 26px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 2px solid var(--accent-cyan);
+      transition: var(--transition);
+    }
+
+    .timeline-item.open::before {
+      background: var(--accent-cyan);
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    .timeline-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .timeline-period {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin-bottom: 4px;
+    }
+
+    .timeline-role {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .timeline-company {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .timeline-toggle {
+      font-size: 0.82rem;
+      color: var(--accent-cyan);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 5px 11px;
+      border-radius: 6px;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .timeline-details {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .timeline-item.open .timeline-details {
+      display: block;
+    }
+
+    .timeline-details ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Project Showcase Card */
+    .project-feature {
+      background: linear-gradient(135deg, #162033 0%, #0f172a 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: var(--radius);
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .project-status {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+
+    .project-feature h3 {
+      font-size: 1.45rem;
+      margin-bottom: 12px;
+    }
+
+    .project-feature p {
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+    }
+
+    .telemetry-box {
+      background: #080d19;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .telemetry-caption {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Languages & Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .lang-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .lang-pill {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      padding: 32px 0;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none;
+      }
+      .project-feature {
+        grid-template-columns: 1fr;
+      }
+      .timeline-top {
+        flex-direction: column;
       }
     }
-  </script>
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased selection:bg-sky-500 selection:text-white">
+<body>
 
-  <!-- Navigation -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur">
-    <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-      <a href="#" class="text-lg font-bold tracking-tight text-white">
-        Rainer <span class="text-sky-400">Wülling</span>
+  <!-- Header & Language Switcher -->
+  <header>
+    <div class="container nav-bar">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span>Rainer Wülling</span>
       </a>
-      <nav class="hidden space-x-8 text-sm font-medium text-slate-300 md:flex">
-        <a href="#profil" class="transition hover:text-sky-400">Profil</a>
-        <a href="#projekte" class="transition hover:text-sky-400">Projekte</a>
-        <a href="#stack" class="transition hover:text-sky-400">Tech-Stack</a>
-        <a href="#kontakt" class="transition hover:text-sky-400">Kontakt</a>
-      </nav>
-      <a href="#kontakt" class="rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-400">
-        Kontakt
-      </a>
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="#expertise" data-i18n="nav_expertise">Domänenwissen</a></li>
+          <li><a href="#experience" data-i18n="nav_experience">Werdegang</a></li>
+          <li><a href="#projects" data-i18n="nav_projects">Projekte</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Kontakt</a></li>
+        </ul>
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" data-lang="de">DE</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="es">ES</button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden border-b border-slate-800/60 py-24 sm:py-32">
-    <div class="mx-auto max-w-5xl px-6">
-      <div class="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3.5 py-1.5 text-xs font-medium text-sky-300">
-        <span class="h-2 w-2 rounded-full bg-sky-400"></span>
-        Data Analytics · Business Intelligence · Operations
-      </div>
+  <!-- Hero Section with Stylized Vehicle & Telemetry SVG -->
+  <section id="top" class="hero">
+    <!-- Subtle Engineering Blueprint / Telemetry SVG Background -->
+    <svg class="hero-bg-svg" viewBox="0 0 800 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Grid lines -->
+      <path d="M0 60H800M0 140H800M0 220H800M120 0V320M320 0V320M520 0V320M720 0V320" stroke="#38BDF8" stroke-width="0.6" stroke-dasharray="4 4"/>
+      <!-- Stylized Vehicle Silhouette -->
+      <path d="M110 215 H165 C175 185 215 185 225 215 H535 C545 185 585 185 595 215 H665 C680 215 690 205 690 192 V172 C690 160 675 152 650 148 L565 135 L465 92 C440 82 405 78 365 78 H255 C215 78 180 95 150 125 L105 155 C90 165 85 180 85 195 C85 207 95 215 110 215 Z" stroke="#38BDF8" stroke-width="2"/>
+      <circle cx="195" cy="215" r="32" stroke="#38BDF8" stroke-width="2"/>
+      <circle cx="195" cy="215" r="14" stroke="#38BDF8" stroke-width="1.2"/>
+      <circle cx="565" cy="215" r="32" stroke="#38BDF8" stroke-width="2"/>
+      <circle cx="565" cy="215" r="14" stroke="#38BDF8" stroke-width="1.2"/>
+      <!-- Telemetry / Signal Wave Overlay -->
+      <path d="M40 275 L150 275 L175 245 L195 295 L220 230 L245 285 L270 265 L380 265 L405 220 L430 300 L455 240 L480 275 L760 275" stroke="#F59E0B" stroke-width="2"/>
+    </svg>
 
-      <h1 class="mt-6 max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
-        Komplexe Daten in <span class="text-sky-400">klare Entscheidungen</span> übersetzen.
-      </h1>
-
-      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
-        Ich bin <strong class="font-semibold text-white">Rainer Wülling</strong>, Senior Data Analyst mit über 14 Jahren Erfahrung in der Analyse operativer Prozesse, Datenmodellierung und der Entwicklung skalierbarer BI-Lösungen.
+    <div class="container hero-content">
+      <div class="badge" data-i18n="hero_badge">Data Analyst &amp; Validation Engineer · Dipl.-Ing. (FH)</div>
+      <h1 data-i18n="hero_title">Datenanalyse trifft auf <span>Ingenieurs-Praxis.</span></h1>
+      <p class="subtitle" data-i18n="hero_subtitle">
+        Ich verbinde über 20 Jahre Erfahrung in Fahrzeugtechnik, Erprobung und UDS/OBD-Diagnose mit skalierbarer Datenanalyse in Python, SQL, Power BI und AWS – für belastbare Entscheidungen statt bloßer Zahlen.
       </p>
+      <div class="hero-actions">
+        <a href="#experience" class="btn btn-primary" data-i18n="hero_cta_primary">Werdegang &amp; Domänenwissen</a>
+        <a href="#projects" class="btn btn-secondary" data-i18n="hero_cta_secondary">Analyse-Projekt ansehen</a>
+      </div>
 
-      <div class="mt-10 flex flex-wrap gap-4">
-        <a href="#projekte" class="rounded-xl bg-sky-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/20 transition hover:bg-sky-400">
-          Projekte & Fallstudien ansehen
-        </a>
-        <a href="#profil" class="rounded-xl border border-slate-700 bg-slate-900/60 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-slate-600 hover:bg-slate-800">
-          Mehr über meine Arbeitsweise
-        </a>
+      <div class="stats-row">
+        <div class="stat-item">
+          <strong>14+ Jahre</strong>
+          <span data-i18n="stat_bmw">BMW Group (Analytics &amp; Testing)</span>
+        </div>
+        <div class="stat-item">
+          <strong>Python · SQL · AWS</strong>
+          <span data-i18n="stat_stack">Skalierbare Daten-Workflows</span>
+        </div>
+        <div class="stat-item">
+          <strong>UDS · OBD · CAN</strong>
+          <span data-i18n="stat_diag">Tiefe System- &amp; Signalexpertise</span>
+        </div>
+        <div class="stat-item">
+          <strong>DE · EN · ES</strong>
+          <span data-i18n="stat_lang">International &amp; Remote-ready</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Profil & Schwerpunkte -->
-  <section id="profil" class="border-b border-slate-800/60 py-20">
-    <div class="mx-auto max-w-5xl px-6">
-      <div class="max-w-2xl">
-        <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">Schwerpunkte</h2>
-        <p class="mt-3 text-slate-400">
-          Von der sauberen Datenbasis bis zum interaktiven Management-Dashboard – mit Fokus auf messbaren Mehrwert im Tagesgeschäft.
+  <!-- Domain Expertise Section -->
+  <section id="expertise">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker" data-i18n="exp_kicker">Wettbewerbsvorteil Domänenwissen</div>
+        <h2 data-i18n="exp_title">Warum technisches Systemverständnis den Unterschied macht</h2>
+        <p data-i18n="exp_desc">
+          Wer Messdaten, Bussysteme und Bauteilbelastungen aus der Praxis kennt, erkennt sofort, ob eine Anomalie ein echtes technisches Problem oder nur ein Sensor-Artefakt ist.
         </p>
       </div>
 
-      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
-          <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-sky-500/10 font-bold text-sky-400">
-            01
-          </div>
-          <h3 class="text-lg font-semibold text-white">Operational & Process Analytics</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-400">
-            Analyse von Durchlaufzeiten, Kapazitätsengpässen und operativen KPIs zur gezielten Optimierung komplexer Abläufe.
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-icon">01</div>
+          <h3 data-i18n="card1_title">Data Analytics &amp; Automatisierung</h3>
+          <p data-i18n="card1_desc">
+            Aufbereitung und Analyse großer Fahrzeug-, Logger- und Betriebsdatensätze sowie Automatisierung wiederkehrender Auswertungen.
           </p>
+          <div class="tag-list">
+            <span class="tag">Python (Pandas, NumPy)</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Power BI</span>
+            <span class="tag">Excel</span>
+            <span class="tag">GitHub Copilot</span>
+          </div>
         </div>
 
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
-          <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-sky-500/10 font-bold text-sky-400">
-            02
-          </div>
-          <h3 class="text-lg font-semibold text-white">Data Modeling & Pipelines</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-400">
-            Aufbau strukturierter Datenmodelle, automatisierter ETL/ELT-Strecken und verlässlicher Single-Source-of-Truth-Architekturen.
+        <div class="card">
+          <div class="card-icon">02</div>
+          <h3 data-i18n="card2_title">Cloud &amp; Data Governance</h3>
+          <p data-i18n="card2_desc">
+            Aufbau sauberer Datenstrukturen, Pipelines und Qualitäts-Frameworks, damit Engineering- und Management-Teams verlässliche KPIs erhalten.
           </p>
+          <div class="tag-list">
+            <span class="tag">AWS</span>
+            <span class="tag">Data Pipelines</span>
+            <span class="tag">Data Quality</span>
+            <span class="tag">KPI Frameworks</span>
+          </div>
         </div>
 
-        <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-6">
-          <div class="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-sky-500/10 font-bold text-sky-400">
-            03
-          </div>
-          <h3 class="text-lg font-semibold text-white">Predictive Analytics & BI</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-400">
-            Szenario-Simulationen, Nachfrageprognosen und intuitive Dashboards, die Fachbereiche ohne Umwege nutzen können.
+        <div class="card">
+          <div class="card-icon">03</div>
+          <h3 data-i18n="card3_title">Diagnose &amp; Fahrzeug-Telemetrie</h3>
+          <p data-i18n="card3_desc">
+            Tiefes Verständnis für Steuergerätediagnose, Flottentelemetrie, Antriebsstrang-Schnittstellen und Messtechnik unter realen Extrembedingungen.
           </p>
+          <div class="tag-list">
+            <span class="tag">UDS / OBD</span>
+            <span class="tag">ETAS INCA</span>
+            <span class="tag">CANape</span>
+            <span class="tag">Powertrain</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">04</div>
+          <h3 data-i18n="card4_title">Root Cause Analysis &amp; Übersetzer</h3>
+          <p data-i18n="card4_desc">
+            Systematische Ursachenanalyse komplexer Feldfehler und direkte Übersetzung technischer Signale in klare Handlungsempfehlungen.
+          </p>
+          <div class="tag-list">
+            <span class="tag">Root Cause Analysis</span>
+            <span class="tag">Anomaly Detection</span>
+            <span class="tag">Cross-Functional</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Projekte (Vorbereitet für MUC Airport + 2 weitere Projekte) -->
-  <section id="projekte" class="border-b border-slate-800/60 py-20">
-    <div class="mx-auto max-w-5xl px-6">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+  <!-- Interactive Timeline Section -->
+  <section id="experience" class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker" data-i18n="tl_kicker">Beruflicher Werdegang</div>
+        <h2 data-i18n="tl_title">Vom Kfz-Mechaniker über die Fahrzeugerprobung zum Data Analyst</h2>
+        <p data-i18n="tl_desc">
+          Klicke auf eine Station, um Details zu technischen Schwerpunkten und dem Mehrwert für datengetriebene Projekte einzublenden.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <!-- Item 1 -->
+        <div class="timeline-item open" onclick="toggleTimeline(this)">
+          <div class="timeline-top">
+            <div>
+              <div class="timeline-period" data-i18n="tl1_period">Jan. 2023 – Heute · München</div>
+              <div class="timeline-role" data-i18n="tl1_role">Specialist Data Governance &amp; Transformation (Data Analyst)</div>
+              <div class="timeline-company">BMW Group</div>
+            </div>
+            <span class="timeline-toggle" data-i18n="tl_toggle">Details +/-</span>
+          </div>
+          <div class="timeline-details">
+            <ul>
+              <li data-i18n="tl1_b1">Analyse großskaliger Fahrzeug-, Diagnose- (UDS, OBD) und Sensor-/Loggerdaten mit Python, SQL und Excel zur Anomalie- und Ursachenerkennung.</li>
+              <li data-i18n="tl1_b2">Entwicklung automatisierter Analyse-Workflows, KI-gestützter Skripte (GitHub Copilot) und cloudbasierter Features (AWS) für schnelleres Reporting.</li>
+              <li data-i18n="tl1_b3">Aufbau von Data-Governance- und Datenqualitäts-Frameworks als verlässliche Basis für Engineering- und Analytics-Teams.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="timeline-item" onclick="toggleTimeline(this)">
+          <div class="timeline-top">
+            <div>
+              <div class="timeline-period" data-i18n="tl2_period">Okt. 2012 – Dez. 2022 · München</div>
+              <div class="timeline-role" data-i18n="tl2_role">Test &amp; Validation Engineer</div>
+              <div class="timeline-company">BMW Group</div>
+            </div>
+            <span class="timeline-toggle" data-i18n="tl_toggle">Details +/-</span>
+          </div>
+          <div class="timeline-details">
+            <ul>
+              <li data-i18n="tl2_b1">Erprobung und Validierung von Gesamtfahrzeug- und Antriebsstrangsystemen unter realen und extremen Klimabedingungen.</li>
+              <li data-i18n="tl2_b2">Root-Cause-Analyse komplexer Systemfehler mittels strukturierter Tests, Messtechnik (ETAS INCA, CANape) und Messdatenauswertung.</li>
+              <li data-i18n="tl2_b3">Versuchsleitung internationaler Fahrzeugerprobungen in Europa inklusive Planung, Koordination und Durchführung.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="timeline-item" onclick="toggleTimeline(this)">
+          <div class="timeline-top">
+            <div>
+              <div class="timeline-period" data-i18n="tl3_period">Aug. 2010 – Sep. 2012 · Raum Stuttgart</div>
+              <div class="timeline-role" data-i18n="tl3_role">Development &amp; Test Engineer</div>
+              <div class="timeline-company">AVL</div>
+            </div>
+            <span class="timeline-toggle" data-i18n="tl_toggle">Details +/-</span>
+          </div>
+          <div class="timeline-details">
+            <ul>
+              <li data-i18n="tl3_b1">Entwicklung und Validierung von Doppelkupplungsgetrieben am Prüfstand und im Gesamtfahrzeug.</li>
+              <li data-i18n="tl3_b2">Weltweite Root-Cause-Analyse von Feld- und Kundenbeanstandungen anhand von Diagnose- und Messdaten.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="timeline-item" onclick="toggleTimeline(this)">
+          <div class="timeline-top">
+            <div>
+              <div class="timeline-period" data-i18n="tl4_period">Juni 2006 – Juli 2010 · München</div>
+              <div class="timeline-role" data-i18n="tl4_role">Test Engineer</div>
+              <div class="timeline-company">Bertrandt AG</div>
+            </div>
+            <span class="timeline-toggle" data-i18n="tl_toggle">Details +/-</span>
+          </div>
+          <div class="timeline-details">
+            <ul>
+              <li data-i18n="tl4_b1">Gesamtfahrzeugerprobung mit Schwerpunkt Antriebsstrang/Getriebe, Dauerhaltbarkeit, Zuverlässigkeit und Kühlung.</li>
+              <li data-i18n="tl4_b2">Durchführung von Dauerlauf- und Extremklima-Programmen inklusive Messdatenerfassung und -auswertung.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="timeline-item" onclick="toggleTimeline(this)">
+          <div class="timeline-top">
+            <div>
+              <div class="timeline-period" data-i18n="tl5_period">2001 – 2006 · Osnabrück &amp; Stuttgart</div>
+              <div class="timeline-role" data-i18n="tl5_role">Dipl.-Ing. (FH) Fahrzeugtechnik / Automotive Engineering</div>
+              <div class="timeline-company" data-i18n="tl5_company">Hochschule Osnabrück (inkl. Praxissemester Daimler AG)</div>
+            </div>
+            <span class="timeline-toggle" data-i18n="tl_toggle">Details +/-</span>
+          </div>
+          <div class="timeline-details">
+            <ul>
+              <li data-i18n="tl5_b1">Diplomarbeit in Kooperation mit Schimmelpfennig &amp; Becke (Münster): Entwicklung einer Einzelradaufhängung für Anhänger mit Fremdkraftanregung.</li>
+              <li data-i18n="tl5_b2">Ingenieurpraktikum bei der Daimler AG (Stuttgart): Dauerhaltbarkeitserprobung und Messdatenerfassung im Fahrzeug und am Prüfstand.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="timeline-item" onclick="toggleTimeline(this)">
+          <div class="timeline-top">
+            <div>
+              <div class="timeline-period" data-i18n="tl6_period">1995 – 2001 · Gütersloh / Verl</div>
+              <div class="timeline-role" data-i18n="tl6_role">Ausbildung &amp; Praxis als Kfz-Mechaniker &amp; CNC-Fachkraft</div>
+              <div class="timeline-company">Daimler AG · Stadtwerke Gütersloh · Hüttenhölscher Maschinenbau</div>
+            </div>
+            <span class="timeline-toggle" data-i18n="tl_toggle">Details +/-</span>
+          </div>
+          <div class="timeline-details">
+            <ul>
+              <li data-i18n="tl6_b1">Praktisches Fundament in Diagnose, Instandhaltung und Überholung von Pkw, Nutzfahrzeugen, Linienbussen und Präzisionsmechanik – direkt an der Hardware.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker" data-i18n="proj_kicker">Portfolio &amp; Case Studies</div>
+        <h2 data-i18n="proj_title">Datenanalyse an realitätsnahen Fahrzeug-Signalen</h2>
+        <p data-i18n="proj_desc">
+          Praxisnahe Projekte, die Signalverarbeitung, Anomalie-Erkennung und Schädigungsberechnung verbinden.
+        </p>
+      </div>
+
+      <div class="project-feature">
         <div>
-          <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">Ausgewählte Projekte</h2>
-          <p class="mt-3 text-slate-400">
-            Interaktive Daten-Apps und End-to-End-Fallstudien auf Basis öffentlicher Open-Data-Quellen.
+          <span class="project-status" data-i18n="proj1_status">In Vorbereitung · Case Study</span>
+          <h3 data-i18n="proj1_title">Langzeit-Signalmonitoring &amp; Schädigungsakkumulation an Fahrzeugflotten</h3>
+          <p data-i18n="proj1_desc">
+            Analyse synthetischer, physikalisch modellierter Flotten-Telemetriedaten (Temperaturkollektive, Drehzahlen, Schwingungsamplituden): Identifikation schleichender thermischer Überlastungen, Berechnung der kumulierten Bauteilschädigung (Rainflow / Miner-Ansatz) in Python &amp; SQL und Ableitung konkreter Maßnahmen zur Schadensvermeidung.
           </p>
+          <div class="tag-list">
+            <span class="tag">Python</span>
+            <span class="tag">Pandas / NumPy</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Signal Monitoring</span>
+            <span class="tag">Damage Accumulation</span>
+          </div>
+        </div>
+
+        <div class="telemetry-box">
+          <svg viewBox="0 0 360 170" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Telemetry Signal Preview">
+            <path d="M20 20V145H345" stroke="#475569" stroke-width="1.2"/>
+            <path d="M20 55H345M20 95H345M20 130H345" stroke="#1E293B" stroke-width="1"/>
+            <!-- Normal Signal -->
+            <path d="M25 115 Q 55 95, 85 110 T 145 105 T 205 108" stroke="#38BDF8" stroke-width="2.2"/>
+            <!-- Anomaly / Thermal Drift -->
+            <path d="M205 108 Q 235 80, 265 65 T 335 32" stroke="#F59E0B" stroke-width="2.5"/>
+            <circle cx="265" cy="65" r="4.5" fill="#F59E0B"/>
+            <circle cx="335" cy="32" r="5" fill="#EF4444"/>
+          </svg>
+          <div class="telemetry-caption">
+            <span data-i18n="proj1_cap1">● Normalbetrieb</span>
+            <span style="color: #f59e0b;" data-i18n="proj1_cap2">▲ Thermischer Drift / Schädigung</span>
+          </div>
         </div>
       </div>
-
-      <div class="mt-12 grid gap-8 md:grid-cols-3">
-        <!-- Projekt 1: MUC Airport -->
-        <article class="flex flex-col justify-between rounded-2xl border border-sky-500/40 bg-slate-900/80 p-6 shadow-lg shadow-sky-950/20">
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="rounded-md bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300">
-                Operations Analytics
-              </span>
-              <span class="rounded-md bg-amber-500/15 px-2.5 py-1 text-xs font-medium text-amber-300">
-                Live-Demo in Arbeit
-              </span>
-            </div>
-            <h3 class="mt-4 text-xl font-bold text-white">MUC Airport Operations</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-300">
-              Analyse von Flugbewegungen, Turnaround-Zeiten, Auslastungsspitzen und Verspätungstreibern am Flughafen München (MUC) mit interaktiver Bottleneck-Visualisierung.
-            </p>
-            <div class="mt-4 flex flex-wrap gap-2 text-xs text-slate-400">
-              <span class="rounded bg-slate-800 px-2 py-1">Python</span>
-              <span class="rounded bg-slate-800 px-2 py-1">SQL</span>
-              <span class="rounded bg-slate-800 px-2 py-1">Time Series</span>
-            </div>
-          </div>
-          <div class="mt-6 border-t border-slate-800 pt-4 text-xs text-slate-400">
-            Geplante Subdomain: <span class="font-mono text-sky-400">muc.rainer-wuelling.de</span>
-          </div>
-        </article>
-
-        <!-- Projekt 2: Platzhalter -->
-        <article class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="rounded-md bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-300">
-                Predictive Modeling
-              </span>
-              <span class="rounded-md bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-400">
-                Geplant
-              </span>
-            </div>
-            <h3 class="mt-4 text-xl font-bold text-white">Demand & Capacity Forecast</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-400">
-              Prognosemodell und interaktiver „Was-wäre-wenn“-Simulator für saisonale Nachfrageschwankungen und Ressourcenplanung.
-            </p>
-            <div class="mt-4 flex flex-wrap gap-2 text-xs text-slate-500">
-              <span class="rounded bg-slate-800/70 px-2 py-1">Python</span>
-              <span class="rounded bg-slate-800/70 px-2 py-1">Forecasting</span>
-              <span class="rounded bg-slate-800/70 px-2 py-1">Streamlit</span>
-            </div>
-          </div>
-          <div class="mt-6 border-t border-slate-800/80 pt-4 text-xs text-slate-500">
-            Veröffentlichung folgt
-          </div>
-        </article>
-
-        <!-- Projekt 3: Platzhalter -->
-        <article class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/40 p-6">
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="rounded-md bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-300">
-                Modern Data Stack
-              </span>
-              <span class="rounded-md bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-400">
-                Geplant
-              </span>
-            </div>
-            <h3 class="mt-4 text-xl font-bold text-white">End-to-End Business KPI Stack</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-400">
-              Automatisierte Daten-Pipeline mit Star-Schema-Modellierung, automatischen Data-Quality-Tests und Executive-KPI-Dashboard.
-            </p>
-            <div class="mt-4 flex flex-wrap gap-2 text-xs text-slate-500">
-              <span class="rounded bg-slate-800/70 px-2 py-1">SQL</span>
-              <span class="rounded bg-slate-800/70 px-2 py-1">dbt</span>
-              <span class="rounded bg-slate-800/70 px-2 py-1">BI Dashboard</span>
-            </div>
-          </div>
-          <div class="mt-6 border-t border-slate-800/80 pt-4 text-xs text-slate-500">
-            Veröffentlichung folgt
-          </div>
-        </article>
-      </div>
     </div>
   </section>
 
-  <!-- Tech-Stack -->
-  <section id="stack" class="border-b border-slate-800/60 py-20">
-    <div class="mx-auto max-w-5xl px-6">
-      <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">Tech-Stack & Methoden</h2>
-      <p class="mt-3 text-slate-400">Werkzeuge, mit denen ich Daten aufbereite, modelliere und visualisiere.</p>
-
-      <div class="mt-8 flex flex-wrap gap-3">
-        <span class="rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-sm font-medium text-slate-200">SQL</span>
-        <span class="rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-sm font-medium text-slate-200">Python (Pandas, NumPy, Scikit-Learn)</span>
-        <span class="rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-sm font-medium text-slate-200">Power BI / Tableau</span>
-        <span class="rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-sm font-medium text-slate-200">Data Warehousing & Star Schema</span>
-        <span class="rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-sm font-medium text-slate-200">ETL / ELT Pipelines</span>
-        <span class="rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-sm font-medium text-slate-200">KPI-Konzeption & Controlling</span>
-        <span class="rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-sm font-medium text-slate-200">Git & Reproducible Analytics</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Kontakt -->
-  <section id="kontakt" class="py-20">
-    <div class="mx-auto max-w-5xl px-6">
-      <div class="rounded-3xl border border-slate-800 bg-slate-900/70 p-8 sm:p-12">
-        <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">Kontakt aufnehmen</h2>
-        <p class="mt-3 max-w-xl text-slate-300">
-          Du möchtest dich über Data Analytics, BI-Architekturen oder ein gemeinsames Projekt austauschen? Schreib mir gerne direkt eine Nachricht.
+  <!-- Contact & Languages Section -->
+  <section id="contact" class="section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-kicker" data-i18n="cnt_kicker">Zusammenarbeit &amp; Kontakt</div>
+        <h2 data-i18n="cnt_title">Offen für neue Herausforderungen in Data &amp; Operational Analytics</h2>
+        <p data-i18n="cnt_desc">
+          Verfügbar für Positionen im Raum München / Erding, remote in Europa oder international.
         </p>
+      </div>
 
-        <div class="mt-8 flex flex-wrap gap-4">
-          <a href="mailto:kontakt@rainer-wuelling.de" class="rounded-xl bg-sky-500 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400">
-            kontakt@rainer-wuelling.de
-          </a>
-          <a href="https://www.linkedin.com/in/rainer-wülling-6042666b" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-700 bg-slate-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-700">
-            LinkedIn Profil
-          </a>
-          <a href="https://github.com/ducatimuc" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-700 bg-slate-800 px-6 py-3 text-sm font-semibold text-white transition hover:bg-slate-700">
-            GitHub
-          </a>
+      <div class="contact-grid">
+        <div class="card">
+          <h3 data-i18n="cnt_card1_title">Direkter Kontakt</h3>
+          <p data-i18n="cnt_card1_desc">
+            Ich freue mich über den Austausch zu Rollen in Data Analytics, Operational Analytics sowie Technical Validation &amp; Diagnostics.
+          </p>
+          <div class="hero-actions" style="margin-bottom: 0;">
+            <a href="mailto:kontakt@rainer-wuelling.de" class="btn btn-primary">kontakt@rainer-wuelling.de</a>
+            <a href="https://www.linkedin.com/in/rainer-wülling-6042666b?" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="cnt_card2_title">Sprachen &amp; Einsatzorte</h3>
+          <p data-i18n="cnt_card2_desc">
+            Internationale Projekterfahrung aus europaweiten Erprobungs- und Analyseteams.
+          </p>
+          <div class="lang-pills">
+            <span class="lang-pill" data-i18n="lang_de">🇩🇪 Deutsch · Muttersprache</span>
+            <span class="lang-pill" data-i18n="lang_en">🇬🇧 Englisch · Verhandlungssicher</span>
+            <span class="lang-pill" data-i18n="lang_es">🇪🇸 Spanisch · Gute Kenntnisse</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-800/80 py-8 text-sm text-slate-400">
-    <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
-      <p>© 2027 Rainer Wülling · Alle Rechte vorbehalten.</p>
-      <div class="flex gap-6">
-        <button onclick="openModal('impressum-modal')" class="transition hover:text-sky-400">Impressum</button>
-        <button onclick="openModal('datenschutz-modal')" class="transition hover:text-sky-400">Datenschutz</button>
-      </div>
+  <footer>
+    <div class="container">
+      <p>© 2026 Rainer Wülling · rainer-wuelling.de</p>
     </div>
   </footer>
 
-  <!-- Impressum Modal -->
-  <div id="impressum-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-    <div class="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-700 bg-slate-900 p-6 text-sm text-slate-300 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 class="text-lg font-bold text-white">Impressum</h3>
-        <button onclick="closeModal('impressum-modal')" class="rounded-lg px-2 py-1 text-slate-400 hover:bg-slate-800 hover:text-white">✕</button>
-      </div>
-      <div class="mt-4 space-y-3 leading-relaxed">
-        <p><strong class="text-white">Angaben gemäß § 5 DDG:</strong><br>
-        Rainer Wülling<br>
-        Tulpenstraße 5<br>
-        84427 Sankt Wolfgang<br>
-        Deutschland</p>
-
-        <p><strong class="text-white">Kontakt:</strong><br>
-        E-Mail: kontakt@rainer-wuelling.de<br>
-        Telefon: +49-151-12737994</p>
-
-        <p><strong class="text-white">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:</strong><br>
-        Rainer Wülling, Anschrift wie oben.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- Datenschutz Modal -->
-  <div id="datenschutz-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-    <div class="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-700 bg-slate-900 p-6 text-sm text-slate-300 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 class="text-lg font-bold text-white">Datenschutzerklärung</h3>
-        <button onclick="closeModal('datenschutz-modal')" class="rounded-lg px-2 py-1 text-slate-400 hover:bg-slate-800 hover:text-white">✕</button>
-      </div>
-      <div class="mt-4 space-y-3 leading-relaxed">
-        <p><strong class="text-white">1. Datenschutz auf einen Blick</strong><br>
-        Diese Website dient der persönlichen beruflichen Darstellung (Portfolio). Es werden keine Tracking-Tools, Werbenetzwerke oder Analyse-Cookies eingesetzt.</p>
-
-        <p><strong class="text-white">2. Verantwortlicher</strong><br>
-        Rainer Wülling, Tulpenstraße 5, 84427 Sankt Wolfgang, E-Mail: kontakt@rainer-wuelling.de</p>
-
-        <p><strong class="text-white">3. Hosting & Server-Logfiles</strong><br>
-        Beim Aufruf dieser Website erhebt der Hosting-Anbieter automatisch Informationen in sogenannten Server-Logfiles (z. B. IP-Adresse, Datum und Uhrzeit des Zugriffs, Browsertyp), die Ihr Browser übermittelt. Dies ist technisch erforderlich, um die Website sicher und stabil auszuliefern (Art. 6 Abs. 1 lit. f DSGVO).</p>
-
-        <p><strong class="text-white">4. Kontaktaufnahme per E-Mail</strong><br>
-        Wenn Sie per E-Mail Kontakt aufnehmen, werden Ihre Angaben zur Bearbeitung der Anfrage gespeichert (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO).</p>
-
-        <p><strong class="text-white">5. Ihre Rechte</strong><br>
-        Sie haben jederzeit das Recht auf Auskunft, Berichtigung, Löschung oder Einschränkung der Verarbeitung Ihrer gespeicherten personenbezogenen Daten sowie ein Beschwerderecht bei der zuständigen Datenschutzaufsichtsbehörde.</p>
-      </div>
-    </div>
-  </div>
-
   <script>
-    function openModal(id) {
-      const el = document.getElementById(id);
-      el.classList.remove('hidden');
-      el.classList.add('flex');
-    }
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.add('hidden');
-      el.classList.remove('flex');
-    }
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeModal('impressum-modal');
-        closeModal('datenschutz-modal');
+    const translations = {
+      de: {
+        nav_expertise: "Domänenwissen",
+        nav_experience: "Werdegang",
+        nav_projects: "Projekte",
+        nav_contact: "Kontakt",
+        hero_badge: "Data Analyst & Validation Engineer · Dipl.-Ing. (FH)",
+        hero_title: 'Datenanalyse trifft auf <span>Ingenieurs-Praxis.</span>',
+        hero_subtitle: "Ich verbinde über 20 Jahre Erfahrung in Fahrzeugtechnik, Erprobung und UDS/OBD-Diagnose mit skalierbarer Datenanalyse in Python, SQL, Power BI und AWS – für belastbare Entscheidungen statt bloßer Zahlen.",
+        hero_cta_primary: "Werdegang & Domänenwissen",
+        hero_cta_secondary: "Analyse-Projekt ansehen",
+        stat_bmw: "BMW Group (Analytics & Testing)",
+        stat_stack: "Skalierbare Daten-Workflows",
+        stat_diag: "Tiefe System- & Signalexpertise",
+        stat_lang: "International & Remote-ready",
+        exp_kicker: "Wettbewerbsvorteil Domänenwissen",
+        exp_title: "Warum technisches Systemverständnis den Unterschied macht",
+        exp_desc: "Wer Messdaten, Bussysteme und Bauteilbelastungen aus der Praxis kennt, erkennt sofort, ob eine Anomalie ein echtes technisches Problem oder nur ein Sensor-Artefakt ist.",
+        card1_title: "Data Analytics & Automatisierung",
+        card1_desc: "Aufbereitung und Analyse großer Fahrzeug-, Logger- und Betriebsdatensätze sowie Automatisierung wiederkehrender Auswertungen.",
+        card2_title: "Cloud & Data Governance",
+        card2_desc: "Aufbau sauberer Datenstrukturen, Pipelines und Qualitäts-Frameworks, damit Engineering- und Management-Teams verlässliche KPIs erhalten.",
+        card3_title: "Diagnose & Fahrzeug-Telemetrie",
+        card3_desc: "Tiefes Verständnis für Steuergerätediagnose, Flottentelemetrie, Antriebsstrang-Schnittstellen und Messtechnik unter realen Extrembedingungen.",
+        card4_title: "Root Cause Analysis & Übersetzer",
+        card4_desc: "Systematische Ursachenanalyse komplexer Feldfehler und direkte Übersetzung technischer Signale in klare Handlungsempfehlungen.",
+        tl_kicker: "Beruflicher Werdegang",
+        tl_title: "Vom Kfz-Mechaniker über die Fahrzeugerprobung zum Data Analyst",
+        tl_desc: "Klicke auf eine Station, um Details zu technischen Schwerpunkten und dem Mehrwert für datengetriebene Projekte einzublenden.",
+        tl_toggle: "Details +/-",
+        tl1_period: "Jan. 2023 – Heute · München",
+        tl1_role: "Specialist Data Governance & Transformation (Data Analyst)",
+        tl1_b1: "Analyse großskaliger Fahrzeug-, Diagnose- (UDS, OBD) und Sensor-/Loggerdaten mit Python, SQL und Excel zur Anomalie- und Ursachenerkennung.",
+        tl1_b2: "Entwicklung automatisierter Analyse-Workflows, KI-gestützter Skripte (GitHub Copilot) und cloudbasierter Features (AWS) für schnelleres Reporting.",
+        tl1_b3: "Aufbau von Data-Governance- und Datenqualitäts-Frameworks als verlässliche Basis für Engineering- und Analytics-Teams.",
+        tl2_period: "Okt. 2012 – Dez. 2022 · München",
+        tl2_role: "Test & Validation Engineer",
+        tl2_b1: "Erprobung und Validierung von Gesamtfahrzeug- und Antriebsstrangsystemen unter realen und extremen Klimabedingungen.",
+        tl2_b2: "Root-Cause-Analyse komplexer Systemfehler mittels strukturierter Tests, Messtechnik (ETAS INCA, CANape) und Messdatenauswertung.",
+        tl2_b3: "Versuchsleitung internationaler Fahrzeugerprobungen in Europa inklusive Planung, Koordination und Durchführung.",
+        tl3_period: "Aug. 2010 – Sep. 2012 · Raum Stuttgart",
+        tl3_role: "Development & Test Engineer",
+        tl3_b1: "Entwicklung und Validierung von Doppelkupplungsgetrieben am Prüfstand und im Gesamtfahrzeug.",
+        tl3_b2: "Weltweite Root-Cause-Analyse von Feld- und Kundenbeanstandungen anhand von Diagnose- und Messdaten.",
+        tl4_period: "Juni 2006 – Juli 2010 · München",
+        tl4_role: "Test Engineer",
+        tl4_b1: "Gesamtfahrzeugerprobung mit Schwerpunkt Antriebsstrang/Getriebe, Dauerhaltbarkeit, Zuverlässigkeit und Kühlung.",
+        tl4_b2: "Durchführung von Dauerlauf- und Extremklima-Programmen inklusive Messdatenerfassung und -auswertung.",
+        tl5_period: "2001 – 2006 · Osnabrück & Stuttgart",
+        tl5_role: "Dipl.-Ing. (FH) Fahrzeugtechnik / Automotive Engineering",
+        tl5_company: "Hochschule Osnabrück (inkl. Praxissemester Daimler AG)",
+        tl5_b1: "Diplomarbeit in Kooperation mit Schimmelpfennig & Becke (Münster): Entwicklung einer Einzelradaufhängung für Anhänger mit Fremdkraftanregung.",
+        tl5_b2: "Ingenieurpraktikum bei der Daimler AG (Stuttgart): Dauerhaltbarkeitserprobung und Messdatenerfassung im Fahrzeug und am Prüfstand.",
+        tl6_period: "1995 – 2001 · Gütersloh / Verl",
+        tl6_role: "Ausbildung & Praxis als Kfz-Mechaniker & CNC-Fachkraft",
+        tl6_b1: "Praktisches Fundament in Diagnose, Instandhaltung und Überholung von Pkw, Nutzfahrzeugen, Linienbussen und Präzisionsmechanik – direkt an der Hardware.",
+        proj_kicker: "Portfolio & Case Studies",
+        proj_title: "Datenanalyse an realitätsnahen Fahrzeug-Signalen",
+        proj_desc: "Praxisnahe Projekte, die Signalverarbeitung, Anomalie-Erkennung und Schädigungsberechnung verbinden.",
+        proj1_status: "In Vorbereitung · Case Study",
+        proj1_title: "Langzeit-Signalmonitoring & Schädigungsakkumulation an Fahrzeugflotten",
+        proj1_desc: "Analyse synthetischer, physikalisch modellierter Flotten-Telemetriedaten (Temperaturkollektive, Drehzahlen, Schwingungsamplituden): Identifikation schleichender thermischer Überlastungen, Berechnung der kumulierten Bauteilschädigung (Rainflow / Miner-Ansatz) in Python & SQL und Ableitung konkreter Maßnahmen zur Schadensvermeidung.",
+        proj1_cap1: "● Normalbetrieb",
+        proj1_cap2: "▲ Thermischer Drift / Schädigung",
+        cnt_kicker: "Zusammenarbeit & Kontakt",
+        cnt_title: "Offen für neue Herausforderungen in Data & Operational Analytics",
+        cnt_desc: "Verfügbar für Positionen im Raum München / Erding, remote in Europa oder international.",
+        cnt_card1_title: "Direkter Kontakt",
+        cnt_card1_desc: "Ich freue mich über den Austausch zu Rollen in Data Analytics, Operational Analytics sowie Technical Validation & Diagnostics.",
+        cnt_card2_title: "Sprachen & Einsatzorte",
+        cnt_card2_desc: "Internationale Projekterfahrung aus europaweiten Erprobungs- und Analyseteams.",
+        lang_de: "🇩🇪 Deutsch · Muttersprache",
+        lang_en: "🇬🇧 Englisch · Verhandlungssicher",
+        lang_es: "🇪🇸 Spanisch · Gute Kenntnisse"
+      },
+      en: {
+        nav_expertise: "Domain Expertise",
+        nav_experience: "Experience",
+        nav_projects: "Projects",
+        nav_contact: "Contact",
+        hero_badge: "Data Analyst & Validation Engineer · Dipl.-Ing. (FH)",
+        hero_title: 'Data Analytics meets <span>Engineering Practice.</span>',
+        hero_subtitle: "I combine 20+ years of hands-on experience in automotive engineering, testing, and UDS/OBD diagnostics with scalable data analytics in Python, SQL, Power BI, and AWS — turning complex sensor data into actionable decisions.",
+        hero_cta_primary: "Experience & Domain Expertise",
+        hero_cta_secondary: "View Analytics Project",
+        stat_bmw: "BMW Group (Analytics & Testing)",
+        stat_stack: "Scalable Data Workflows",
+        stat_diag: "Deep System & Signal Expertise",
+        stat_lang: "International & Remote-ready",
+        exp_kicker: "Domain Knowledge Advantage",
+        exp_title: "Why deep technical system understanding makes the difference",
+        exp_desc: "Understanding measurement signals, vehicle bus systems, and component loads from real-world testing allows me to distinguish true technical anomalies from mere sensor artifacts.",
+        card1_title: "Data Analytics & Automation",
+        card1_desc: "Processing and analyzing large-scale vehicle, logger, and operational datasets while automating recurring analytical workflows.",
+        card2_title: "Cloud & Data Governance",
+        card2_desc: "Building clean data structures, pipelines, and quality frameworks so engineering and management teams rely on high-fidelity KPIs.",
+        card3_title: "Diagnostics & Vehicle Telemetry",
+        card3_desc: "Deep domain experience in ECU diagnostics, fleet telemetry, powertrain interfaces, and measurement tools under extreme conditions.",
+        card4_title: "Root Cause Analysis & Translator",
+        card4_desc: "Systematic root-cause investigation of complex field issues and pragmatic translation of technical signals into clear recommendations.",
+        tl_kicker: "Career Timeline",
+        tl_title: "From Automotive Mechanic & Test Engineer to Data Analyst",
+        tl_desc: "Click on any milestone to expand technical focus areas and their impact on data-driven workflows.",
+        tl_toggle: "Details +/-",
+        tl1_period: "Jan 2023 – Present · Munich",
+        tl1_role: "Specialist Data Governance & Transformation (Data Analyst)",
+        tl1_b1: "Analysis of large-scale vehicle, diagnostic (UDS, OBD), and sensor/logger data using Python, SQL, and Excel to identify anomalies and root causes.",
+        tl1_b2: "Development of automated analysis workflows, AI-assisted scripts (GitHub Copilot), and cloud-based features (AWS) to streamline reporting.",
+        tl1_b3: "Establishment of data governance and quality frameworks to guarantee reliable data streams for engineering and analytics teams.",
+        tl2_period: "Oct 2012 – Dec 2022 · Munich",
+        tl2_role: "Test & Validation Engineer",
+        tl2_b1: "Validation and testing of complete vehicle and powertrain systems under real-world and extreme climatic conditions.",
+        tl2_b2: "Root-cause analysis of complex system issues through structured testing, measurement technology (ETAS INCA, CANape), and data evaluation.",
+        tl2_b3: "Lead engineer for international vehicle test drives across Europe, including test planning, coordination, and execution.",
+        tl3_period: "Aug 2010 – Sep 2012 · Stuttgart Area",
+        tl3_role: "Development & Test Engineer",
+        tl3_b1: "Development and validation of dual-clutch transmission systems on test benches and in complete vehicles.",
+        tl3_b2: "Worldwide root-cause analysis of field and customer vehicle issues using diagnostic and measurement data.",
+        tl4_period: "Jun 2006 – Jul 2010 · Munich",
+        tl4_role: "Test Engineer",
+        tl4_b1: "Complete vehicle testing focused on driveline/transmission functionality, durability, reliability, and cooling.",
+        tl4_b2: "Execution of endurance and extreme-climate test programs, including measurement data acquisition and evaluation.",
+        tl5_period: "2001 – 2006 · Osnabrück & Stuttgart",
+        tl5_role: "Dipl.-Ing. (FH) Automotive Engineering",
+        tl5_company: "Osnabrück University of Applied Sciences (incl. Daimler AG Internship)",
+        tl5_b1: "Diploma Thesis in cooperation with Schimmelpfennig & Becke (Münster): Development of an independent suspension for trailers with external force excitation.",
+        tl5_b2: "Engineering internship at Daimler AG (Stuttgart): Vehicle durability testing and measurement data acquisition on test benches and in vehicles.",
+        tl6_period: "1995 – 2001 · Gütersloh / Verl",
+        tl6_role: "Automotive Mechanic & CNC Precision Machinery",
+        tl6_b1: "Hands-on foundation in diagnostics, maintenance, and overhaul of passenger cars, commercial vehicles, municipal buses, and CNC machinery.",
+        proj_kicker: "Portfolio & Case Studies",
+        proj_title: "Data Analytics on Physics-Based Vehicle Signals",
+        proj_desc: "Practical projects combining signal monitoring, anomaly detection, and fatigue damage calculation.",
+        proj1_status: "In Progress · Case Study",
+        proj1_title: "Long-Term Signal Monitoring & Damage Accumulation in Vehicle Fleets",
+        proj1_desc: "Analysis of synthetic, physics-modeled fleet telemetry data (thermal load spectra, RPM, vibration amplitudes): detecting gradual thermal overloads, computing cumulative component damage (Rainflow / Miner approach) in Python & SQL, and deriving preventive engineering actions.",
+        proj1_cap1: "● Normal Operation",
+        proj1_cap2: "▲ Thermal Drift / Fatigue",
+        cnt_kicker: "Collaboration & Contact",
+        cnt_title: "Open to new challenges in Data & Operational Analytics",
+        cnt_desc: "Available for roles in the Greater Munich / Erding area, remote across Europe, or international opportunities.",
+        cnt_card1_title: "Direct Contact",
+        cnt_card1_desc: "I look forward to connecting regarding roles in Data Analytics, Operational Analytics, and Technical Validation & Diagnostics.",
+        cnt_card2_title: "Languages & Mobility",
+        cnt_card2_desc: "International project experience across European testing and analytics teams.",
+        lang_de: "🇩🇪 German · Native",
+        lang_en: "🇬🇧 English · Fluent / Business",
+        lang_es: "🇪🇸 Spanish · Good Working Knowledge"
+      },
+      es: {
+        nav_expertise: "Experiencia Técnica",
+        nav_experience: "Trayectoria",
+        nav_projects: "Proyectos",
+        nav_contact: "Contacto",
+        hero_badge: "Data Analyst & Validation Engineer · Ing. Automotriz (FH)",
+        hero_title: 'Análisis de datos unido a la <span>ingeniería práctica.</span>',
+        hero_subtitle: "Combino más de 20 años de experiencia en ingeniería automotriz, pruebas y diagnóstico UDS/OBD con análisis de datos escalable en Python, SQL, Power BI y AWS, transformando señales complejas en decisiones técnicas claras.",
+        hero_cta_primary: "Trayectoria y Dominio Técnico",
+        hero_cta_secondary: "Ver Proyecto de Análisis",
+        stat_bmw: "BMW Group (Analytics & Testing)",
+        stat_stack: "Flujos de datos escalables",
+        stat_diag: "Diagnóstico y análisis de señales",
+        stat_lang: "Internacional y trabajo remoto",
+        exp_kicker: "Ventaja del Conocimiento del Dominio",
+        exp_title: "Por qué comprender el sistema técnico marca la diferencia",
+        exp_desc: "Conocer de primera mano las señales de medición, buses del vehículo y cargas de componentes permite distinguir al instante una anomalía real de un simple artefacto del sensor.",
+        card1_title: "Data Analytics y Automatización",
+        card1_desc: "Procesamiento y análisis de grandes volúmenes de datos de vehículos y registradores, automatizando informes y flujos de trabajo.",
+        card2_title: "Cloud y Data Governance",
+        card2_desc: "Diseño de estructuras de datos, pipelines y marcos de calidad para garantizar KPIs fiables a los equipos de ingeniería y gestión.",
+        card3_title: "Diagnóstico y Telemetría Vehicular",
+        card3_desc: "Amplia experiencia en diagnóstico UDS/OBD, telemetría de flotas, tren motriz e instrumentación bajo condiciones climáticas extremas.",
+        card4_title: "Root Cause Analysis y Conexión",
+        card4_desc: "Análisis sistemático de causa raíz en fallos complejos y traducción directa de señales técnicas en recomendaciones prácticas.",
+        tl_kicker: "Trayectoria Profesional",
+        tl_title: "De mecánico automotriz e ingeniero de pruebas a Data Analyst",
+        tl_desc: "Haz clic en cada etapa para desplegar los detalles técnicos y su aporte a los proyectos de análisis de datos.",
+        tl_toggle: "Detalles +/-",
+        tl1_period: "Ene. 2023 – Actualidad · Múnich",
+        tl1_role: "Specialist Data Governance & Transformation (Data Analyst)",
+        tl1_b1: "Análisis de grandes volúmenes de datos de vehículos, diagnóstico (UDS, OBD) y sensores con Python, SQL y Excel para detectar anomalías y causas raíz.",
+        tl1_b2: "Desarrollo de flujos automatizados, scripts asistidos por IA (GitHub Copilot) y soluciones en la nube (AWS) para optimizar reportes.",
+        tl1_b3: "Implementación de marcos de gobernanza y calidad de datos para garantizar flujos fiables en equipos de ingeniería y analítica.",
+        tl2_period: "Oct. 2012 – Dic. 2022 · Múnich",
+        tl2_role: "Test & Validation Engineer",
+        tl2_b1: "Validación y pruebas de vehículos completos y sistemas de tren motriz en condiciones reales y climáticas extremas.",
+        tl2_b2: "Análisis de causa raíz mediante ensayos estructurados, tecnología de medición (ETAS INCA, CANape) y evaluación de datos.",
+        tl2_b3: "Ingeniero responsable de pruebas internacionales de vehículos en Europa, incluyendo planificación, coordinación y ejecución.",
+        tl3_period: "Ago. 2010 – Sep. 2012 · Región de Stuttgart",
+        tl3_role: "Development & Test Engineer",
+        tl3_b1: "Desarrollo y validación de transmisiones de doble embrague en bancos de pruebas y en vehículos.",
+        tl3_b2: "Análisis global de causa raíz de incidencias de campo utilizando datos de diagnóstico y medición.",
+        tl4_period: "Jun. 2006 – Jul. 2010 · Múnich",
+        tl4_role: "Test Engineer",
+        tl4_b1: "Pruebas de vehículo completo enfocadas en tren motriz, durabilidad, fiabilidad y refrigeración.",
+        tl4_b2: "Ejecución de programas de resistencia y clima extremo, incluyendo adquisición y evaluación de datos de medición.",
+        tl5_period: "2001 – 2006 · Osnabrück y Stuttgart",
+        tl5_role: "Dipl.-Ing. (FH) Ingeniería Automotriz",
+        tl5_company: "Universidad de Ciencias Aplicadas de Osnabrück (incl. prácticas en Daimler AG)",
+        tl5_b1: "Tesis de diploma en cooperación con Schimmelpfennig & Becke: desarrollo de una suspensión independiente para remolques con excitación externa.",
+        tl5_b2: "Prácticas de ingeniería en Daimler AG (Stuttgart): ensayos de durabilidad y adquisición de datos en vehículos y bancos de pruebas.",
+        tl6_period: "1995 – 2001 · Gütersloh / Verl",
+        tl6_role: "Formación y práctica como Mecánico Automotriz y Operador CNC",
+        tl6_b1: "Base práctica en diagnóstico, mantenimiento y reparación de turismos, vehículos comerciales, autobuses y maquinaria de precisión.",
+        proj_kicker: "Portafolio y Casos de Estudio",
+        proj_title: "Análisis de datos aplicado a señales vehiculares",
+        proj_desc: "Proyectos prácticos que combinan monitoreo de señales, detección de anomalías y cálculo de daño acumulado.",
+        proj1_status: "En preparación · Caso de Estudio",
+        proj1_title: "Monitoreo de señales a largo plazo y acumulación de daño en flotas",
+        proj1_desc: "Análisis de datos sintéticos de telemetría de flotas modelados físicamente (espectros térmicos, RPM, vibraciones): detección de sobrecargas térmicas graduales, cálculo de daño acumulado (enfoque Rainflow / Miner) en Python y SQL, y definición de medidas preventivas.",
+        proj1_cap1: "● Operación normal",
+        proj1_cap2: "▲ Deriva térmica / Daño",
+        cnt_kicker: "Colaboración y Contacto",
+        cnt_title: "Abierto a nuevos retos en Data & Operational Analytics",
+        cnt_desc: "Disponible para posiciones en Múnich / Erding, trabajo remoto en Europa o proyectos internacionales.",
+        cnt_card1_title: "Contacto Directo",
+        cnt_card1_desc: "Estaré encantado de conversar sobre oportunidades en Data Analytics, Operational Analytics y Technical Validation & Diagnostics.",
+        cnt_card2_title: "Idiomas y Movilidad",
+        cnt_card2_desc: "Experiencia internacional liderando pruebas y análisis en equipos europeos.",
+        lang_de: "🇩🇪 Alemán · Nativo",
+        lang_en: "🇬🇧 Inglés · Fluido / Profesional",
+        lang_es: "🇪🇸 Español · Buenos conocimientos"
       }
+    };
+
+    function setLanguage(lang) {
+      const dict = translations[lang] || translations.de;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+      });
+
+      try {
+        localStorage.setItem("rw_lang", lang);
+      } catch (e) {}
+    }
+
+    function toggleTimeline(item) {
+      item.classList.toggle("open");
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.getAttribute("data-lang")));
     });
+
+    (function initLanguage() {
+      let saved = "de";
+      try {
+        const stored = localStorage.getItem("rw_lang");
+        if (stored && translations[stored]) saved = stored;
+      } catch (e) {}
+      setLanguage(saved);
+    })();
   </script>
 </body>
 </html>
