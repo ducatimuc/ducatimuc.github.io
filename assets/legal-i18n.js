@@ -35,7 +35,9 @@
       privacy_email_text: "If you contact me by email, your details, including the contact information you provide, will be stored to process your enquiry and in case of follow-up questions. This data will not be shared without your consent (legal basis: Article 6(1)(b) or (f) GDPR).",
       privacy_external_title: "6. External links (e.g. LinkedIn, GitHub)",
       privacy_external_text: "This website contains links to external platforms (e.g. LinkedIn). Only when you actively click on such a link are you redirected to the relevant provider's website, where data (such as your IP address) is transmitted to that provider.",
-      privacy_rights_title: "7. Your rights as a data subject",
+      privacy_map_title: "7. OpenStreetMap",
+      privacy_map_text: "The map is loaded only after you explicitly consent on the homepage. Your browser then connects to the OpenStreetMap Foundation's map service and transmits, among other things, your IP address and technical access data (such as browser information and the referring website). The route and signal values are sample data and are not sent to OpenStreetMap. The legal basis is your consent under Article 6(1)(a) GDPR. You can withdraw consent for future requests by reloading the page; it is not stored permanently. Further information:",
+      privacy_rights_title: "8. Your rights as a data subject",
       privacy_rights_text: "Within the framework of applicable legal provisions, you have the right at any time to obtain information free of charge about your stored personal data, its origin and recipients, and the purpose of processing, as well as, where applicable, the right to rectification, restriction of processing and erasure of this data, and the right to lodge a complaint with the competent data protection supervisory authority."
     },
     es: {
@@ -73,7 +75,9 @@
       privacy_email_text: "Si se pone en contacto conmigo por correo electrónico, sus datos, incluidos los datos de contacto que facilite, se almacenarán para tramitar su consulta y para posibles preguntas posteriores. Estos datos no se comunicarán sin su consentimiento (base jurídica: artículo 6, apartado 1, letra b o f, del RGPD).",
       privacy_external_title: "6. Enlaces externos (por ejemplo, LinkedIn y GitHub)",
       privacy_external_text: "Este sitio web contiene enlaces a plataformas externas (por ejemplo, LinkedIn). Solo cuando hace clic activamente en uno de estos enlaces se le redirige al sitio del proveedor correspondiente, donde se transmiten datos (como su dirección IP) a dicho proveedor.",
-      privacy_rights_title: "7. Sus derechos como persona interesada",
+      privacy_map_title: "7. OpenStreetMap",
+      privacy_map_text: "El mapa solo se carga después de que dé su consentimiento expreso en la página de inicio. Su navegador se conecta entonces al servicio de mapas de OpenStreetMap Foundation y transmite, entre otros datos, su dirección IP y datos técnicos de acceso (como información del navegador y el sitio web de referencia). La ruta y los valores de señal son datos de ejemplo y no se envían a OpenStreetMap. La base jurídica es su consentimiento conforme al artículo 6, apartado 1, letra a, del RGPD. Puede retirar su consentimiento para futuras solicitudes recargando la página; no se almacena de forma permanente. Más información:",
+      privacy_rights_title: "8. Sus derechos como persona interesada",
       privacy_rights_text: "En el marco de las disposiciones legales aplicables, tiene derecho en todo momento a obtener gratuitamente información sobre sus datos personales almacenados, su origen y destinatarios y la finalidad del tratamiento, así como, cuando corresponda, a la rectificación, limitación del tratamiento y supresión de estos datos, y a presentar una reclamación ante la autoridad de control de protección de datos competente."
     }
   };
