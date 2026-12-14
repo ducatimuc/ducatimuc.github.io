@@ -34,6 +34,10 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
       background-color: var(--bg-primary);
+      background-image: url("assets/analytics-background.svg");
+      background-position: center top;
+      background-repeat: repeat-y;
+      background-size: 1440px 1200px;
       color: var(--text-primary);
       line-height: 1.6;
       overflow-x: hidden;
@@ -142,26 +146,59 @@
     /* Hero Section */
     .hero {
       position: relative;
-      padding: 96px 0 88px;
+      padding: 90px 0 80px;
       border-bottom: 1px solid var(--border-color);
       overflow: hidden;
+      background: radial-gradient(ellipse at 75% 35%, rgba(28, 93, 120, 0.24), transparent 43%),
+                  linear-gradient(160deg, rgba(11, 17, 32, 0.5), rgba(12, 25, 41, 0.45));
     }
 
-    .hero-bg-svg {
+    .hero-graphics {
       position: absolute;
-      right: -40px;
-      bottom: 10px;
-      width: 780px;
-      max-width: 92vw;
-      opacity: 0.14;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
-      z-index: 0;
+    }
+
+    .hero-layout {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: 48px;
     }
 
     .hero-content {
       position: relative;
       z-index: 1;
-      max-width: 760px;
+      min-width: 0;
+    }
+
+    .hero-visual {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(205, 218, 227, 0.19);
+      border-radius: 20px;
+      background: #111b27;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-image {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .visual-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 22px;
+      border-top: 1px solid rgba(125, 211, 252, 0.12);
+      color: #a9bdcb;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
     }
 
     .badge {
@@ -258,13 +295,102 @@
       color: var(--text-secondary);
     }
 
+    .analytics-strip {
+      padding: 72px 0 80px;
+      background: linear-gradient(180deg, rgba(12, 25, 41, 0.5), transparent);
+    }
+
+    .analytics-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .analytics-heading h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      letter-spacing: -0.03em;
+    }
+
+    .analytics-note {
+      color: #a4b9c9;
+      font-size: 0.8rem;
+      border: 1px solid rgba(125, 211, 252, 0.16);
+      border-radius: 999px;
+      padding: 7px 12px;
+      background: rgba(15, 30, 45, 0.8);
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .analytics-panel {
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+      padding: 24px;
+      background: linear-gradient(145deg, rgba(24, 47, 66, 0.96), rgba(10, 21, 35, 0.97));
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      border-radius: 18px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.17);
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .analytics-panel:hover {
+      border-color: rgba(89, 215, 230, 0.5);
+      transform: translateY(-3px);
+    }
+
+    .chart-index {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      color: #71d8e3;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .analytics-panel h3 {
+      color: #edf6fa;
+      font-size: 1.08rem;
+      font-weight: 650;
+      padding-right: 36px;
+    }
+
+    .analytics-panel p {
+      color: #9eb4c3;
+      font-size: 0.84rem;
+      margin-top: 4px;
+    }
+
+    .analytics-panel svg {
+      display: block;
+      width: 100%;
+      height: 190px;
+      margin-top: 20px;
+      border: 1px solid rgba(125, 211, 252, 0.08);
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(6, 18, 30, 0.45), rgba(8, 24, 37, 0.75));
+    }
+
+    .analytics-panel svg text {
+      fill: #a7bdcb;
+      font: 9px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
     /* General Sections */
     section {
       padding: 80px 0;
     }
 
     .section-alt {
-      background-color: var(--bg-secondary);
+      background-color: rgba(17, 24, 39, 0.72);
       border-top: 1px solid var(--border-color);
       border-bottom: 1px solid var(--border-color);
     }
@@ -454,16 +580,37 @@
       gap: 6px;
     }
 
-    /* Project Showcase Card */
-    .project-feature {
-      background: linear-gradient(135deg, #162033 0%, #0f172a 100%);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: var(--radius);
-      padding: 34px;
+    /* Project Showcase */
+    .project-grid {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 32px;
-      align-items: center;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .project-card {
+      overflow: hidden;
+      background: linear-gradient(150deg, #17283b, #101a2b 75%);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      transition: var(--transition);
+    }
+
+    .project-card:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      transform: translateY(-3px);
+    }
+
+    .project-art {
+      display: block;
+      width: 100%;
+      height: 155px;
+      background: #0a1624;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .project-body {
+      padding: 24px;
     }
 
     .project-status {
@@ -480,30 +627,38 @@
       margin-bottom: 14px;
     }
 
-    .project-feature h3 {
-      font-size: 1.45rem;
+    .project-card h3 {
+      font-size: 1.2rem;
+      line-height: 1.35;
       margin-bottom: 12px;
     }
 
-    .project-feature p {
+    .project-card p {
       color: var(--text-secondary);
       margin-bottom: 18px;
-      font-size: 0.98rem;
+      font-size: 0.94rem;
     }
 
-    .telemetry-box {
-      background: #080d19;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 20px;
+    .project-card details {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
     }
 
-    .telemetry-caption {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      margin-top: 10px;
-      display: flex;
-      justify-content: space-between;
+    .project-card summary {
+      color: var(--accent-cyan);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .project-card details p {
+      margin: 14px 0 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid #7dd3fc;
+      outline-offset: 4px;
     }
 
     /* Languages & Contact */
@@ -540,11 +695,44 @@
       .nav-links {
         display: none;
       }
-      .project-feature {
+      .hero-layout {
         grid-template-columns: 1fr;
+      }
+      .hero-visual {
+        max-width: 600px;
+      }
+      .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .analytics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .timeline-top {
         flex-direction: column;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        padding: 60px 0;
+      }
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+      .analytics-grid {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 0 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
@@ -574,23 +762,34 @@
     </div>
   </header>
 
-  <!-- Hero Section with Stylized Vehicle & Telemetry SVG -->
+  <!-- Hero Section -->
   <section id="top" class="hero">
-    <!-- Subtle Engineering Blueprint / Telemetry SVG Background -->
-    <svg class="hero-bg-svg" viewBox="0 0 800 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <!-- Grid lines -->
-      <path d="M0 60H800M0 140H800M0 220H800M120 0V320M320 0V320M520 0V320M720 0V320" stroke="#38BDF8" stroke-width="0.6" stroke-dasharray="4 4"/>
-      <!-- Stylized Vehicle Silhouette -->
-      <path d="M110 215 H165 C175 185 215 185 225 215 H535 C545 185 585 185 595 215 H665 C680 215 690 205 690 192 V172 C690 160 675 152 650 148 L565 135 L465 92 C440 82 405 78 365 78 H255 C215 78 180 95 150 125 L105 155 C90 165 85 180 85 195 C85 207 95 215 110 215 Z" stroke="#38BDF8" stroke-width="2"/>
-      <circle cx="195" cy="215" r="32" stroke="#38BDF8" stroke-width="2"/>
-      <circle cx="195" cy="215" r="14" stroke="#38BDF8" stroke-width="1.2"/>
-      <circle cx="565" cy="215" r="32" stroke="#38BDF8" stroke-width="2"/>
-      <circle cx="565" cy="215" r="14" stroke="#38BDF8" stroke-width="1.2"/>
-      <!-- Telemetry / Signal Wave Overlay -->
-      <path d="M40 275 L150 275 L175 245 L195 295 L220 230 L245 285 L270 265 L380 265 L405 220 L430 300 L455 240 L480 275 L760 275" stroke="#F59E0B" stroke-width="2"/>
+    <svg class="hero-graphics" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <pattern id="engineering-grid" width="56" height="56" patternUnits="userSpaceOnUse">
+          <path d="M56 0H0V56" stroke="#76c5e1" stroke-opacity=".08"/>
+        </pattern>
+        <linearGradient id="signal-fade" x1="0" y1="0" x2="1" y2="0">
+          <stop stop-color="#43d0df" stop-opacity="0"/>
+          <stop offset=".45" stop-color="#43d0df" stop-opacity=".45"/>
+          <stop offset="1" stop-color="#43d0df" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 0H1440V760H0z" fill="url(#engineering-grid)"/>
+      <g stroke="#70bcd4" stroke-opacity=".13" stroke-width="2">
+        <path d="M-50 610C135 536 175 700 337 627S523 557 662 616 859 700 1041 622 1287 529 1500 595"/>
+        <path d="M-50 634C135 560 175 724 337 651S523 581 662 640 859 724 1041 646 1287 553 1500 619"/>
+        <path d="M939 -24C916 108 1057 118 1052 207S1159 270 1265 220 1400 200 1482 268"/>
+        <circle cx="1052" cy="207" r="7"/><circle cx="1265" cy="220" r="7"/>
+      </g>
+      <path d="M0 475H140L160 457 179 494 204 437 229 482 258 467H367L387 453 405 479 428 465H640" stroke="url(#signal-fade)" stroke-width="2"/>
+      <g stroke="#82c8dd" stroke-opacity=".18">
+        <path d="M1162 101H1356M1162 134H1356M1162 167H1356M1194 83V185M1242 83V185M1290 83V185M1338 83V185"/>
+        <path d="M1162 162L1194 151 1226 156 1258 131 1290 137 1322 113 1356 120" stroke="#67d5e0" stroke-opacity=".38" stroke-width="2"/>
+      </g>
     </svg>
-
-    <div class="container hero-content">
+    <div class="container hero-layout">
+      <div class="hero-content">
       <div class="badge" data-i18n="hero_badge">Data Analyst &amp; Validation Engineer · Dipl.-Ing. (FH)</div>
       <h1 data-i18n="hero_title">Datenanalyse trifft auf <span>Ingenieurs-Praxis.</span></h1>
       <p class="subtitle" data-i18n="hero_subtitle">
@@ -598,7 +797,7 @@
       </p>
       <div class="hero-actions">
         <a href="#experience" class="btn btn-primary" data-i18n="hero_cta_primary">Werdegang &amp; Domänenwissen</a>
-        <a href="#projects" class="btn btn-secondary" data-i18n="hero_cta_secondary">Analyse-Projekt ansehen</a>
+        <a href="#projects" class="btn btn-secondary" data-i18n="hero_cta_secondary">Projekte entdecken</a>
       </div>
 
       <div class="stats-row">
@@ -618,6 +817,86 @@
           <strong>DE · EN · ES</strong>
           <span data-i18n="stat_lang">International &amp; Remote-ready</span>
         </div>
+      </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <img class="hero-image" src="assets/lmp1.jpg" alt="" width="1152" height="768" fetchpriority="high" />
+        <div class="visual-footer"><span>TELEMETRY / ANALYTICS</span><span>01 — 03</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="analytics-strip">
+    <div class="container">
+      <div class="analytics-heading">
+        <div>
+          <div class="section-kicker">Engineering / Analytics</div>
+          <h2 data-i18n="analytics_title">Signale sichtbar machen.</h2>
+        </div>
+        <p class="analytics-note" data-i18n="analytics_note">Illustrative Beispieldaten · keine Messwerte</p>
+      </div>
+      <div class="analytics-grid">
+        <article class="analytics-panel">
+          <span class="chart-index" aria-hidden="true">01</span>
+          <h3 data-i18n="chart_map_title">3D-Kennfeld</h3>
+          <p data-i18n="chart_map_desc">Drehzahl × Last × Wirkungsgrad</p>
+          <svg viewBox="0 0 230 150" role="img" aria-labelledby="map-title">
+            <title id="map-title">Illustrative 3D efficiency map</title>
+            <defs>
+              <linearGradient id="surface-color" x1="0" y1="1" x2="1" y2="0">
+                <stop stop-color="#15517b"/><stop offset=".55" stop-color="#16a8b4"/><stop offset="1" stop-color="#f2bc62"/>
+              </linearGradient>
+            </defs>
+            <path d="M22 116L86 137 210 95M22 116V54M86 137V145M210 95V102" fill="none" stroke="#718b9c" stroke-width="1"/>
+            <path d="M24 104L55 91 86 82 117 77 148 81 180 91 209 101 179 110 148 119 117 127 86 130 55 120Z" fill="url(#surface-color)" fill-opacity=".72"/>
+            <g fill="none" stroke="#baf4f4" stroke-opacity=".55" stroke-width=".8">
+              <path d="M24 104L55 91 86 82 117 77 148 81 180 91 209 101M32 109L63 97 94 87 125 82 156 86 187 97 201 104M40 114L71 102 102 93 133 88 164 93 194 103M48 119L79 108 110 99 141 95 172 101 187 108M55 120L86 113 117 107 148 105 179 110"/>
+              <path d="M24 104L32 109 40 114 48 119 55 120M55 91L63 97 71 102 79 108 86 113M86 82L94 87 102 93 110 99 117 107M117 77L125 82 133 88 141 95 148 105M148 81L156 86 164 93 172 101 179 110M180 91L187 97 194 103 201 104 209 101"/>
+            </g>
+            <text x="9" y="49">η</text><text x="90" y="149">rpm →</text><text x="184" y="123">load →</text>
+          </svg>
+        </article>
+        <article class="analytics-panel">
+          <span class="chart-index" aria-hidden="true">02</span>
+          <h3 data-i18n="chart_hist_title">Histogramm</h3>
+          <p data-i18n="chart_hist_desc">Temperaturverteilung</p>
+          <svg viewBox="0 0 230 150" role="img" aria-labelledby="hist-title">
+            <title id="hist-title">Illustrative temperature histogram</title>
+            <path d="M29 20V121H216M29 88H216M29 55H216M29 22H216" fill="none" stroke="#405968" stroke-opacity=".6"/>
+            <g fill="#43c4d6">
+              <path opacity=".36" d="M38 109h14v12H38zM57 99h14v22H57z"/>
+              <path opacity=".55" d="M76 78h14v43H76zM95 53h14v68H95z"/>
+              <path opacity=".9" d="M114 34h14v87h-14zM133 57h14v64h-14z"/>
+              <path opacity=".55" d="M152 80h14v41h-14zM171 101h14v20h-14zM190 111h14v10h-14z"/>
+            </g>
+            <text x="27" y="138">40</text><text x="104" y="138">80</text><text x="185" y="138">120 °C</text>
+          </svg>
+        </article>
+        <article class="analytics-panel">
+          <span class="chart-index" aria-hidden="true">03</span>
+          <h3 data-i18n="chart_signal_title">y(t)-Signalverlauf</h3>
+          <p data-i18n="chart_signal_desc">Zeitreihen im Vergleich</p>
+          <svg viewBox="0 0 230 150" role="img" aria-labelledby="signal-title">
+            <title id="signal-title">Illustrative time series</title>
+            <path d="M27 20V121H216M27 88H216M27 55H216M27 22H216M74 20V121M121 20V121M168 20V121" fill="none" stroke="#405968" stroke-opacity=".6"/>
+            <path d="M28 103L41 95 53 99 65 85 77 89 89 64 101 68 113 54 125 62 137 49 149 55 161 39 173 45 185 32 197 38 214 27" fill="none" stroke="#55d5e6" stroke-width="2.5"/>
+            <path d="M28 109L41 105 53 101 65 107 77 94 89 98 101 89 113 94 125 78 137 85 149 76 161 80 173 68 185 72 197 62 214 65" fill="none" stroke="#f4b65f" stroke-width="2"/>
+            <text x="26" y="138">0</text><text x="109" y="138">30</text><text x="191" y="138">60 s</text>
+          </svg>
+        </article>
+        <article class="analytics-panel">
+          <span class="chart-index" aria-hidden="true">04</span>
+          <h3 data-i18n="chart_route_title">GPS-Routenplot</h3>
+          <p data-i18n="chart_route_desc">Schematische Fahrstrecke</p>
+          <svg viewBox="0 0 230 150" role="img" aria-labelledby="route-title">
+            <title id="route-title">Illustrative route plot</title>
+            <path d="M-10 45L85 150M35 -10L155 160M100 -10L210 160M170 -10L245 90M-10 110L230 25M-10 145L230 60M30 160L240 90" fill="none" stroke="#345160" stroke-opacity=".5" stroke-width="4"/>
+            <path d="M35 119C45 91 61 92 69 70S104 44 119 60 136 89 155 79 173 42 195 37" fill="none" stroke="#55d5e6" stroke-opacity=".18" stroke-width="10" stroke-linecap="round"/>
+            <path d="M35 119C45 91 61 92 69 70S104 44 119 60 136 89 155 79 173 42 195 37" fill="none" stroke="#55d5e6" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="35" cy="119" r="5" fill="#55d5e6"/><circle cx="195" cy="37" r="5" fill="#f4b65f"/>
+            <text x="15" y="143">START</text><text x="173" y="22">END</text>
+          </svg>
+        </article>
       </div>
     </div>
   </section>
@@ -698,7 +977,7 @@
     <div class="container">
       <div class="section-header">
         <div class="section-kicker" data-i18n="tl_kicker">Beruflicher Werdegang</div>
-        <h2 data-i18n="tl_title">Vom Kfz-Mechaniker über die Fahrzeugerprobung zum Data Analyst</h2>
+        <h2 data-i18n="tl_title">Vom Kfz-Mechaniker über den Versuchs- und Entwicklungsingenieur zum Data Analyst</h2>
         <p data-i18n="tl_desc">
           Klicke auf eine Station, um Details zu technischen Schwerpunkten und dem Mehrwert für datengetriebene Projekte einzublenden.
         </p>
@@ -822,44 +1101,67 @@
     <div class="container">
       <div class="section-header">
         <div class="section-kicker" data-i18n="proj_kicker">Portfolio &amp; Case Studies</div>
-        <h2 data-i18n="proj_title">Datenanalyse an realitätsnahen Fahrzeug-Signalen</h2>
+        <h2 data-i18n="proj_title">Drei Perspektiven. Ein Ansatz: Daten verstehen.</h2>
         <p data-i18n="proj_desc">
-          Praxisnahe Projekte, die Signalverarbeitung, Anomalie-Erkennung und Schädigungsberechnung verbinden.
+          Geplante Case Studies mit synthetischen Daten – von Fahrzeugtechnik und Diagnostik bis zu Flughafenprozessen.
         </p>
       </div>
 
-      <div class="project-feature">
-        <div>
-          <span class="project-status" data-i18n="proj1_status">In Vorbereitung · Case Study</span>
-          <h3 data-i18n="proj1_title">Langzeit-Signalmonitoring &amp; Schädigungsakkumulation an Fahrzeugflotten</h3>
-          <p data-i18n="proj1_desc">
-            Analyse synthetischer, physikalisch modellierter Flotten-Telemetriedaten (Temperaturkollektive, Drehzahlen, Schwingungsamplituden): Identifikation schleichender thermischer Überlastungen, Berechnung der kumulierten Bauteilschädigung (Rainflow / Miner-Ansatz) in Python &amp; SQL und Ableitung konkreter Maßnahmen zur Schadensvermeidung.
-          </p>
-          <div class="tag-list">
-            <span class="tag">Python</span>
-            <span class="tag">Pandas / NumPy</span>
-            <span class="tag">SQL</span>
-            <span class="tag">Signal Monitoring</span>
-            <span class="tag">Damage Accumulation</span>
-          </div>
-        </div>
-
-        <div class="telemetry-box">
-          <svg viewBox="0 0 360 170" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Telemetry Signal Preview">
-            <path d="M20 20V145H345" stroke="#475569" stroke-width="1.2"/>
-            <path d="M20 55H345M20 95H345M20 130H345" stroke="#1E293B" stroke-width="1"/>
-            <!-- Normal Signal -->
-            <path d="M25 115 Q 55 95, 85 110 T 145 105 T 205 108" stroke="#38BDF8" stroke-width="2.2"/>
-            <!-- Anomaly / Thermal Drift -->
-            <path d="M205 108 Q 235 80, 265 65 T 335 32" stroke="#F59E0B" stroke-width="2.5"/>
-            <circle cx="265" cy="65" r="4.5" fill="#F59E0B"/>
-            <circle cx="335" cy="32" r="5" fill="#EF4444"/>
+      <div class="project-grid">
+        <article class="project-card">
+          <svg class="project-art" viewBox="0 0 360 155" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M25 120H337M25 85H337M25 50H337" stroke="#284151" stroke-width="1"/>
+            <path d="M43 120V100H65V120M77 120V78H99V120M111 120V55H133V120M145 120V38H167V120M179 120V62H201V120M213 120V82H235V120M247 120V100H269V120" fill="#38bdf8" fill-opacity=".4"/>
+            <path d="M38 112C90 106 108 70 157 76S226 66 263 49 307 47 332 25" fill="none" stroke="#f5b657" stroke-width="3"/>
+            <circle cx="263" cy="49" r="4" fill="#f5b657"/>
           </svg>
-          <div class="telemetry-caption">
-            <span data-i18n="proj1_cap1">● Normalbetrieb</span>
-            <span style="color: #f59e0b;" data-i18n="proj1_cap2">▲ Thermischer Drift / Schädigung</span>
+          <div class="project-body">
+            <span class="project-status" data-i18n="proj_status">Geplant · Case Study</span>
+            <h3 data-i18n="proj1_title">BEV E-Maschine: Thermische Alterung</h3>
+            <p data-i18n="proj1_desc">Flottentelemetrie nutzen, um Temperaturkollektive und die thermische Alterung der Wicklungsisolation zu untersuchen.</p>
+            <div class="tag-list"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Arrhenius</span></div>
+            <details>
+              <summary data-i18n="proj_details">Projektidee ansehen</summary>
+              <p data-i18n="proj1_detail">Geplant: synthetische Fahrprofile, ein modellbasierter Vergleich der Isolationsalterung und eine interaktive Flottenübersicht. Ergebnisse sind noch nicht verfügbar.</p>
+            </details>
           </div>
-        </div>
+        </article>
+        <article class="project-card">
+          <svg class="project-art" viewBox="0 0 360 155" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M-10 110L120 -20M30 165L195 0M125 165L285 5M220 165L370 15" stroke="#284151" stroke-width="9"/>
+            <path d="M-10 110L120 -20M30 165L195 0M125 165L285 5M220 165L370 15" stroke="#91afbc" stroke-opacity=".4" stroke-dasharray="8 8"/>
+            <path d="M25 38H115V65H191V117H319" fill="none" stroke="#54d8e6" stroke-width="3"/>
+            <circle cx="115" cy="38" r="5" fill="#54d8e6"/><circle cx="191" cy="65" r="5" fill="#f5b657"/><circle cx="319" cy="117" r="5" fill="#54d8e6"/>
+          </svg>
+          <div class="project-body">
+            <span class="project-status" data-i18n="proj_status">Geplant · Case Study</span>
+            <h3 data-i18n="proj2_title">Airport Operations: Turnaround Analytics</h3>
+            <p data-i18n="proj2_desc">Bodenprozesse und Verspätungsketten an einem simulierten Flughafen-Hub analysieren.</p>
+            <div class="tag-list"><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Operations</span></div>
+            <details>
+              <summary data-i18n="proj_details">Projektidee ansehen</summary>
+              <p data-i18n="proj2_detail">Geplant: simulierte Flugbewegungen, Engpass- und KPI-Analysen sowie ein Dashboard für die Bewertung von Abfertigungsprozessen.</p>
+            </details>
+          </div>
+        </article>
+        <article class="project-card">
+          <svg class="project-art" viewBox="0 0 360 155" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path d="M25 32V124H337M25 62H337M25 93H337" fill="none" stroke="#284151"/>
+            <path d="M28 105L70 103 93 98 115 99 138 84 163 89 185 70 210 72 234 43 257 48 281 29 332 31" fill="none" stroke="#58d3e2" stroke-width="3"/>
+            <path d="M28 119H195V110H225V89H250V75H332" fill="none" stroke="#f5b657" stroke-width="2"/>
+            <path d="M234 22V125" stroke="#f5b657" stroke-dasharray="4 5"/><circle cx="234" cy="43" r="5" fill="#f5b657"/>
+          </svg>
+          <div class="project-body">
+            <span class="project-status" data-i18n="proj_status">Geplant · Case Study</span>
+            <h3 data-i18n="proj3_title">UDS &amp; ADAS: Ereignisrekonstruktion</h3>
+            <p data-i18n="proj3_desc">Diagnose- und Sensordaten verknüpfen, um ein kritisches Bremsereignis nachzuvollziehen.</p>
+            <div class="tag-list"><span class="tag">Python</span><span class="tag">UDS / CAN</span><span class="tag">ADAS</span></div>
+            <details>
+              <summary data-i18n="proj_details">Projektidee ansehen</summary>
+              <p data-i18n="proj3_detail">Geplant: synthetische UDS-Antworten dekodieren und mit Sensordaten in einer Ereignis-Timeline untersuchen – einschließlich der physikalischen Grenzen.</p>
+            </details>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -919,11 +1221,21 @@
         hero_title: 'Datenanalyse trifft auf <span>Ingenieurs-Praxis.</span>',
         hero_subtitle: "Ich verbinde über 20 Jahre Erfahrung in Fahrzeugtechnik, Erprobung und UDS/OBD-Diagnose mit skalierbarer Datenanalyse in Python, SQL, Power BI und AWS – für belastbare Entscheidungen statt bloßer Zahlen.",
         hero_cta_primary: "Werdegang & Domänenwissen",
-        hero_cta_secondary: "Analyse-Projekt ansehen",
+        hero_cta_secondary: "Projekte entdecken",
         stat_bmw: "BMW Group (Analytics & Testing)",
         stat_stack: "Skalierbare Daten-Workflows",
         stat_diag: "Tiefe System- & Signalexpertise",
         stat_lang: "International & Remote-ready",
+        analytics_title: "Signale sichtbar machen.",
+        analytics_note: "Illustrative Beispieldaten · keine Messwerte",
+        chart_map_title: "3D-Kennfeld",
+        chart_map_desc: "Drehzahl × Last × Wirkungsgrad",
+        chart_hist_title: "Histogramm",
+        chart_hist_desc: "Temperaturverteilung",
+        chart_signal_title: "y(t)-Signalverlauf",
+        chart_signal_desc: "Zeitreihen im Vergleich",
+        chart_route_title: "GPS-Routenplot",
+        chart_route_desc: "Schematische Fahrstrecke",
         exp_kicker: "Wettbewerbsvorteil Domänenwissen",
         exp_title: "Warum technisches Systemverständnis den Unterschied macht",
         exp_desc: "Wer Messdaten, Bussysteme und Bauteilbelastungen aus der Praxis kennt, erkennt sofort, ob eine Anomalie ein echtes technisches Problem oder nur ein Sensor-Artefakt ist.",
@@ -936,7 +1248,7 @@
         card4_title: "Root Cause Analysis & Übersetzer",
         card4_desc: "Systematische Ursachenanalyse komplexer Feldfehler und direkte Übersetzung technischer Signale in klare Handlungsempfehlungen.",
         tl_kicker: "Beruflicher Werdegang",
-        tl_title: "Vom Kfz-Mechaniker über die Fahrzeugerprobung zum Data Analyst",
+        tl_title: "Vom Kfz-Mechaniker über den Versuchs- und Entwicklungsingenieur zum Data Analyst",
         tl_desc: "Klicke auf eine Station, um Details zu technischen Schwerpunkten und dem Mehrwert für datengetriebene Projekte einzublenden.",
         tl_toggle: "Details +/-",
         tl1_period: "Jan. 2023 – Heute · München",
@@ -966,13 +1278,19 @@
         tl6_role: "Ausbildung & Praxis als Kfz-Mechaniker & CNC-Fachkraft",
         tl6_b1: "Praktisches Fundament in Diagnose, Instandhaltung und Überholung von Pkw, Nutzfahrzeugen, Linienbussen und Präzisionsmechanik – direkt an der Hardware.",
         proj_kicker: "Portfolio & Case Studies",
-        proj_title: "Datenanalyse an realitätsnahen Fahrzeug-Signalen",
-        proj_desc: "Praxisnahe Projekte, die Signalverarbeitung, Anomalie-Erkennung und Schädigungsberechnung verbinden.",
-        proj1_status: "In Vorbereitung · Case Study",
-        proj1_title: "Langzeit-Signalmonitoring & Schädigungsakkumulation an Fahrzeugflotten",
-        proj1_desc: "Analyse synthetischer, physikalisch modellierter Flotten-Telemetriedaten (Temperaturkollektive, Drehzahlen, Schwingungsamplituden): Identifikation schleichender thermischer Überlastungen, Berechnung der kumulierten Bauteilschädigung (Rainflow / Miner-Ansatz) in Python & SQL und Ableitung konkreter Maßnahmen zur Schadensvermeidung.",
-        proj1_cap1: "● Normalbetrieb",
-        proj1_cap2: "▲ Thermischer Drift / Schädigung",
+        proj_title: "Drei Perspektiven. Ein Ansatz: Daten verstehen.",
+        proj_desc: "Geplante Case Studies mit synthetischen Daten – von Fahrzeugtechnik und Diagnostik bis zu Flughafenprozessen.",
+        proj_status: "Geplant · Case Study",
+        proj_details: "Projektidee ansehen",
+        proj1_title: "BEV E-Maschine: Thermische Alterung",
+        proj1_desc: "Flottentelemetrie nutzen, um Temperaturkollektive und die thermische Alterung der Wicklungsisolation zu untersuchen.",
+        proj1_detail: "Geplant: synthetische Fahrprofile, ein modellbasierter Vergleich der Isolationsalterung und eine interaktive Flottenübersicht. Ergebnisse sind noch nicht verfügbar.",
+        proj2_title: "Airport Operations: Turnaround Analytics",
+        proj2_desc: "Bodenprozesse und Verspätungsketten an einem simulierten Flughafen-Hub analysieren.",
+        proj2_detail: "Geplant: simulierte Flugbewegungen, Engpass- und KPI-Analysen sowie ein Dashboard für die Bewertung von Abfertigungsprozessen.",
+        proj3_title: "UDS & ADAS: Ereignisrekonstruktion",
+        proj3_desc: "Diagnose- und Sensordaten verknüpfen, um ein kritisches Bremsereignis nachzuvollziehen.",
+        proj3_detail: "Geplant: synthetische UDS-Antworten dekodieren und mit Sensordaten in einer Ereignis-Timeline untersuchen – einschließlich der physikalischen Grenzen.",
         cnt_kicker: "Zusammenarbeit & Kontakt",
         cnt_title: "Offen für neue Herausforderungen in Data & Operational Analytics",
         cnt_desc: "Verfügbar für Positionen im Raum München / Erding, remote in Europa oder international.",
@@ -993,11 +1311,21 @@
         hero_title: 'Data Analytics meets <span>Engineering Practice.</span>',
         hero_subtitle: "I combine 20+ years of hands-on experience in automotive engineering, testing, and UDS/OBD diagnostics with scalable data analytics in Python, SQL, Power BI, and AWS — turning complex sensor data into actionable decisions.",
         hero_cta_primary: "Experience & Domain Expertise",
-        hero_cta_secondary: "View Analytics Project",
+        hero_cta_secondary: "Explore Projects",
         stat_bmw: "BMW Group (Analytics & Testing)",
         stat_stack: "Scalable Data Workflows",
         stat_diag: "Deep System & Signal Expertise",
         stat_lang: "International & Remote-ready",
+        analytics_title: "Making signals visible.",
+        analytics_note: "Illustrative sample data · not measurements",
+        chart_map_title: "3D characteristic map",
+        chart_map_desc: "Speed × load × efficiency",
+        chart_hist_title: "Histogram",
+        chart_hist_desc: "Temperature distribution",
+        chart_signal_title: "y(t) signal plot",
+        chart_signal_desc: "Comparing time series",
+        chart_route_title: "GPS route plot",
+        chart_route_desc: "Schematic driving route",
         exp_kicker: "Domain Knowledge Advantage",
         exp_title: "Why deep technical system understanding makes the difference",
         exp_desc: "Understanding measurement signals, vehicle bus systems, and component loads from real-world testing allows me to distinguish true technical anomalies from mere sensor artifacts.",
@@ -1010,7 +1338,7 @@
         card4_title: "Root Cause Analysis & Translator",
         card4_desc: "Systematic root-cause investigation of complex field issues and pragmatic translation of technical signals into clear recommendations.",
         tl_kicker: "Career Timeline",
-        tl_title: "From Automotive Mechanic & Test Engineer to Data Analyst",
+        tl_title: "From Automotive Mechanic and Test & Development Engineer to Data Analyst",
         tl_desc: "Click on any milestone to expand technical focus areas and their impact on data-driven workflows.",
         tl_toggle: "Details +/-",
         tl1_period: "Jan 2023 – Present · Munich",
@@ -1040,13 +1368,19 @@
         tl6_role: "Automotive Mechanic & CNC Precision Machinery",
         tl6_b1: "Hands-on foundation in diagnostics, maintenance, and overhaul of passenger cars, commercial vehicles, municipal buses, and CNC machinery.",
         proj_kicker: "Portfolio & Case Studies",
-        proj_title: "Data Analytics on Physics-Based Vehicle Signals",
-        proj_desc: "Practical projects combining signal monitoring, anomaly detection, and fatigue damage calculation.",
-        proj1_status: "In Progress · Case Study",
-        proj1_title: "Long-Term Signal Monitoring & Damage Accumulation in Vehicle Fleets",
-        proj1_desc: "Analysis of synthetic, physics-modeled fleet telemetry data (thermal load spectra, RPM, vibration amplitudes): detecting gradual thermal overloads, computing cumulative component damage (Rainflow / Miner approach) in Python & SQL, and deriving preventive engineering actions.",
-        proj1_cap1: "● Normal Operation",
-        proj1_cap2: "▲ Thermal Drift / Fatigue",
+        proj_title: "Three perspectives. One approach: understanding data.",
+        proj_desc: "Planned case studies using synthetic data – from vehicle engineering and diagnostics to airport operations.",
+        proj_status: "Planned · Case Study",
+        proj_details: "Explore the project idea",
+        proj1_title: "BEV Electric Motor: Thermal Aging",
+        proj1_desc: "Use fleet telemetry to explore temperature distributions and thermal aging of winding insulation.",
+        proj1_detail: "Planned: synthetic driving profiles, a model-based comparison of insulation aging, and an interactive fleet overview. Results are not yet available.",
+        proj2_title: "Airport Operations: Turnaround Analytics",
+        proj2_desc: "Analyze ground operations and delay propagation at a simulated airport hub.",
+        proj2_detail: "Planned: simulated flight movements, bottleneck and KPI analyses, and a dashboard to evaluate turnaround processes.",
+        proj3_title: "UDS & ADAS: Event Reconstruction",
+        proj3_desc: "Combine diagnostic and sensor data to reconstruct a critical braking event.",
+        proj3_detail: "Planned: decode synthetic UDS responses and investigate them alongside sensor data in an event timeline, including the physical limits.",
         cnt_kicker: "Collaboration & Contact",
         cnt_title: "Open to new challenges in Data & Operational Analytics",
         cnt_desc: "Available for roles in the Greater Munich / Erding area, remote across Europe, or international opportunities.",
@@ -1067,11 +1401,21 @@
         hero_title: 'Análisis de datos unido a la <span>ingeniería práctica.</span>',
         hero_subtitle: "Combino más de 20 años de experiencia en ingeniería automotriz, pruebas y diagnóstico UDS/OBD con análisis de datos escalable en Python, SQL, Power BI y AWS, transformando señales complejas en decisiones técnicas claras.",
         hero_cta_primary: "Trayectoria y Dominio Técnico",
-        hero_cta_secondary: "Ver Proyecto de Análisis",
+        hero_cta_secondary: "Descubrir proyectos",
         stat_bmw: "BMW Group (Analytics & Testing)",
         stat_stack: "Flujos de datos escalables",
         stat_diag: "Diagnóstico y análisis de señales",
         stat_lang: "Internacional y trabajo remoto",
+        analytics_title: "Visualizar las señales.",
+        analytics_note: "Datos de ejemplo ilustrativos · no son mediciones",
+        chart_map_title: "Mapa 3D",
+        chart_map_desc: "Régimen × carga × eficiencia",
+        chart_hist_title: "Histograma",
+        chart_hist_desc: "Distribución de temperatura",
+        chart_signal_title: "Señal y(t)",
+        chart_signal_desc: "Comparación de series temporales",
+        chart_route_title: "Ruta GPS",
+        chart_route_desc: "Recorrido esquemático",
         exp_kicker: "Ventaja del Conocimiento del Dominio",
         exp_title: "Por qué comprender el sistema técnico marca la diferencia",
         exp_desc: "Conocer de primera mano las señales de medición, buses del vehículo y cargas de componentes permite distinguir al instante una anomalía real de un simple artefacto del sensor.",
@@ -1084,7 +1428,7 @@
         card4_title: "Root Cause Analysis y Conexión",
         card4_desc: "Análisis sistemático de causa raíz en fallos complejos y traducción directa de señales técnicas en recomendaciones prácticas.",
         tl_kicker: "Trayectoria Profesional",
-        tl_title: "De mecánico automotriz e ingeniero de pruebas a Data Analyst",
+        tl_title: "De mecánico automotriz e ingeniero de pruebas y desarrollo a Data Analyst",
         tl_desc: "Haz clic en cada etapa para desplegar los detalles técnicos y su aporte a los proyectos de análisis de datos.",
         tl_toggle: "Detalles +/-",
         tl1_period: "Ene. 2023 – Actualidad · Múnich",
@@ -1114,13 +1458,19 @@
         tl6_role: "Formación y práctica como Mecánico Automotriz y Operador CNC",
         tl6_b1: "Base práctica en diagnóstico, mantenimiento y reparación de turismos, vehículos comerciales, autobuses y maquinaria de precisión.",
         proj_kicker: "Portafolio y Casos de Estudio",
-        proj_title: "Análisis de datos aplicado a señales vehiculares",
-        proj_desc: "Proyectos prácticos que combinan monitoreo de señales, detección de anomalías y cálculo de daño acumulado.",
-        proj1_status: "En preparación · Caso de Estudio",
-        proj1_title: "Monitoreo de señales a largo plazo y acumulación de daño en flotas",
-        proj1_desc: "Análisis de datos sintéticos de telemetría de flotas modelados físicamente (espectros térmicos, RPM, vibraciones): detección de sobrecargas térmicas graduales, cálculo de daño acumulado (enfoque Rainflow / Miner) en Python y SQL, y definición de medidas preventivas.",
-        proj1_cap1: "● Operación normal",
-        proj1_cap2: "▲ Deriva térmica / Daño",
+        proj_title: "Tres perspectivas. Un enfoque: comprender los datos.",
+        proj_desc: "Casos de estudio previstos con datos sintéticos, desde ingeniería y diagnóstico vehicular hasta operaciones aeroportuarias.",
+        proj_status: "Previsto · Caso de estudio",
+        proj_details: "Ver idea del proyecto",
+        proj1_title: "Motor eléctrico BEV: envejecimiento térmico",
+        proj1_desc: "Utilizar telemetría de flotas para estudiar distribuciones de temperatura y el envejecimiento térmico del aislamiento de los devanados.",
+        proj1_detail: "Previsto: perfiles de conducción sintéticos, una comparación del envejecimiento del aislamiento basada en modelos y una vista interactiva de la flota. Los resultados aún no están disponibles.",
+        proj2_title: "Operaciones aeroportuarias: análisis del turnaround",
+        proj2_desc: "Analizar los procesos en tierra y la propagación de retrasos en un aeropuerto simulado.",
+        proj2_detail: "Previsto: movimientos de vuelo simulados, análisis de cuellos de botella e indicadores, y un dashboard para evaluar los procesos en tierra.",
+        proj3_title: "UDS y ADAS: reconstrucción de eventos",
+        proj3_desc: "Combinar datos de diagnóstico y sensores para reconstruir un evento crítico de frenado.",
+        proj3_detail: "Previsto: decodificar respuestas UDS sintéticas y analizarlas junto con datos de sensores en una cronología, incluidos los límites físicos.",
         cnt_kicker: "Colaboración y Contacto",
         cnt_title: "Abierto a nuevos retos en Data & Operational Analytics",
         cnt_desc: "Disponible para posiciones en Múnich / Erding, trabajo remoto en Europa o proyectos internacionales.",
