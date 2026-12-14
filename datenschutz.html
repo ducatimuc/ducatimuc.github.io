@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Datenschutzerklärung | Rainer Wülling</title>
   <meta name="robots" content="noindex, follow" />
+  <script src="assets/theme.js"></script>
   <style>
     :root {
       --bg-primary: #0b1120;
@@ -35,6 +36,9 @@
       font-size: 0.95rem;
     }
     .legal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .legal-tools { display: flex; align-items: center; gap: 8px; }
+    .theme-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--border-color); border-radius: 999px; background: var(--bg-card); color: var(--text-primary); font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .theme-toggle[hidden] { display: none; }
     .lang-switcher { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--border-color); border-radius: 999px; }
     .lang-switcher[hidden] { display: none; }
     .lang-btn { border: 0; border-radius: 999px; padding: 5px 10px; background: transparent; color: var(--text-secondary); font-weight: 700; cursor: pointer; }
@@ -73,10 +77,13 @@
       font-size: 0.88rem;
       color: var(--text-secondary);
     }
+    :root[data-theme="light"] { --bg-primary: #f2f7fa; --bg-card: #fff; --border-color: rgba(32, 90, 112, 0.19); --text-primary: #122638; --text-secondary: #435d6e; --accent-cyan: #006d8d; }
+    [data-theme="light"] .lang-btn[aria-pressed="true"] { color: #fff; }
     @media (max-width: 480px) {
       .container { padding: 32px 20px 60px; }
       .legal-card { padding: 24px; }
       h1 { font-size: 1.65rem; }
+      .theme-label { display: none; }
     }
   </style>
   <script src="assets/legal-i18n.js" defer></script>
@@ -85,10 +92,13 @@
   <div class="container">
     <div class="legal-header">
       <a href="index.html" class="back-link" data-i18n="back">← Zurück zur Startseite</a>
-      <div class="lang-switcher" role="group" aria-label="Language" hidden>
-        <button class="lang-btn" type="button" data-lang="de" aria-pressed="true">DE</button>
-        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
-        <button class="lang-btn" type="button" data-lang="es" aria-pressed="false">ES</button>
+      <div class="legal-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Hell</span></button>
+        <div class="lang-switcher" role="group" aria-label="Language" hidden>
+          <button class="lang-btn" type="button" data-lang="de" aria-pressed="true">DE</button>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button class="lang-btn" type="button" data-lang="es" aria-pressed="false">ES</button>
+        </div>
       </div>
     </div>
 
@@ -127,8 +137,8 @@
         <span data-i18n="privacy_hosting_legal">Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer technisch fehlerfreien, sicheren und stabilen Bereitstellung der Website). GitHub ist unter dem EU-U.S. Data Privacy Framework zertifiziert. Weitere Informationen finden Sie in der Datenschutzerklärung von GitHub:</span> <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>.
       </p>
 
-      <h2 data-i18n="privacy_storage_title">4. Lokale Speicherung der Sprachauswahl (Local Storage)</h2>
-      <p data-i18n="privacy_storage_text">Wenn Sie oben rechts auf der Startseite oder auf diesen Seiten die Sprache (DE / EN / ES) umschalten, wird Ihre Auswahl ausschließlich lokal im Speicher Ihres Browsers (localStorage unter dem Schlüssel rw_lang) abgelegt, damit die gewählte Sprache beim erneuten Besuch erhalten bleibt. Es findet hierbei keine Übertragung an einen Server und keine Auswertung statt (Rechtsgrundlage: § 25 Abs. 2 Nr. 2 TDDDG sowie Art. 6 Abs. 1 lit. f DSGVO).</p>
+      <h2 data-i18n="privacy_storage_title">4. Lokale Speicherung von Sprache und Design (Local Storage)</h2>
+      <p data-i18n="privacy_storage_text">Wenn Sie auf diesen Seiten die Sprache (DE / EN / ES) oder das Design (Hell / Dunkel) umschalten, wird Ihre Auswahl ausschließlich lokal im Speicher Ihres Browsers (localStorage unter den Schlüsseln rw_lang bzw. rw_theme) abgelegt, damit sie beim erneuten Besuch erhalten bleibt. Es findet hierbei keine Übertragung an einen Server und keine Auswertung statt (Rechtsgrundlage: § 25 Abs. 2 Nr. 2 TDDDG sowie Art. 6 Abs. 1 lit. f DSGVO).</p>
 
       <h2 data-i18n="privacy_email_title">5. Kontaktaufnahme per E-Mail</h2>
       <p data-i18n="privacy_email_text">

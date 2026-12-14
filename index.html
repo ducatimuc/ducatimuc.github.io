@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rainer Wülling | Data Analyst &amp; Validation Engineer</title>
   <meta name="description" content="Rainer Wülling – Data Analyst & Validation Engineer (Dipl.-Ing. FH). Python, SQL, AWS, Power BI, UDS/OBD Diagnostics & Root Cause Analysis." />
+  <script src="assets/theme.js"></script>
   <style>
     :root {
       --bg-primary: #0b1120;
@@ -99,12 +100,13 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 18px;
     }
+    .nav-tools { display: flex; align-items: center; gap: 8px; }
 
     .nav-links {
       display: flex;
-      gap: 22px;
+      gap: 18px;
       list-style: none;
     }
 
@@ -142,6 +144,22 @@
       background: var(--accent-cyan);
       color: #0b1120;
     }
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .theme-toggle[hidden] { display: none; }
+    .theme-icon { font-size: 1rem; line-height: 1; }
 
     /* Hero Section */
     .hero {
@@ -323,9 +341,16 @@
       background: rgba(15, 30, 45, 0.8);
     }
 
+    .analytics-scroll-hint {
+      display: none;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin: -12px 0 14px;
+    }
+
     .analytics-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
     }
 
@@ -377,6 +402,15 @@
       border: 1px solid rgba(125, 211, 252, 0.08);
       border-radius: 10px;
       background: linear-gradient(180deg, rgba(6, 18, 30, 0.45), rgba(8, 24, 37, 0.75));
+    }
+    .analytics-photo {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      margin-top: 20px;
+      border: 1px solid rgba(125, 211, 252, 0.15);
+      border-radius: 10px;
     }
 
     .analytics-panel svg text {
@@ -450,6 +484,7 @@
     /* General Sections */
     section {
       padding: 80px 0;
+      scroll-margin-top: 80px;
     }
 
     .section-alt {
@@ -564,7 +599,7 @@
     }
 
     .timeline-item:hover,
-    .timeline-item.open {
+    .timeline-item[open] {
       background: var(--bg-card-hover);
       border-color: rgba(56, 189, 248, 0.5);
     }
@@ -582,7 +617,7 @@
       transition: var(--transition);
     }
 
-    .timeline-item.open::before {
+    .timeline-item[open]::before {
       background: var(--accent-cyan);
       box-shadow: 0 0 10px var(--accent-cyan);
     }
@@ -592,7 +627,11 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 16px;
+      list-style: none;
+      cursor: pointer;
     }
+    .timeline-top::-webkit-details-marker { display: none; }
+    .timeline-summary-main, .timeline-period, .timeline-role, .timeline-company { display: block; }
 
     .timeline-period {
       font-size: 0.84rem;
@@ -632,7 +671,7 @@
       font-size: 0.95rem;
     }
 
-    .timeline-item.open .timeline-details {
+    .timeline-item[open] .timeline-details {
       display: block;
     }
 
@@ -649,6 +688,10 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
       align-items: start;
+    }
+    .section-header .project-image-note {
+      margin-top: 10px;
+      font-size: 0.8rem;
     }
 
     .project-card {
@@ -763,10 +806,59 @@
       margin-top: 12px;
     }
 
-    @media (max-width: 820px) {
+    :root[data-theme="light"] {
+      --bg-primary: #f2f7fa;
+      --bg-secondary: #e5eff4;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f5fafc;
+      --border-color: rgba(32, 90, 112, 0.19);
+      --text-primary: #122638;
+      --text-secondary: #435d6e;
+      --accent-cyan: #006d8d;
+      --accent-cyan-glow: rgba(0, 109, 141, 0.16);
+      --accent-amber: #895300;
+    }
+    [data-theme="light"] header { background: rgba(245, 250, 252, 0.94); }
+    [data-theme="light"] a:hover { color: #00546e; }
+    [data-theme="light"] .hero {
+      background: radial-gradient(ellipse at 75% 35%, rgba(86, 185, 206, 0.15), transparent 50%),
+                  linear-gradient(160deg, rgba(248, 252, 253, 0.6), rgba(218, 237, 243, 0.45));
+    }
+    [data-theme="light"] .hero-visual { box-shadow: 0 24px 60px rgba(29, 68, 87, 0.2); }
+    [data-theme="light"] .lang-btn.active,
+    [data-theme="light"] .btn-primary { color: #fff; }
+    [data-theme="light"] .btn-primary:hover { background: #005a73; color: #fff; }
+    [data-theme="light"] .analytics-strip { background: linear-gradient(180deg, rgba(214, 235, 241, 0.55), transparent); }
+    [data-theme="light"] .analytics-panel { background: linear-gradient(145deg, #fff, #edf6f8); box-shadow: 0 16px 40px rgba(30, 70, 90, 0.1); }
+    [data-theme="light"] .analytics-panel svg { background: linear-gradient(180deg, #10293a, #0b1c2a); }
+    [data-theme="light"] .analytics-panel h3 { color: var(--text-primary); }
+    [data-theme="light"] .analytics-panel p,
+    [data-theme="light"] .analytics-note,
+    [data-theme="light"] .route-chart-title { color: var(--text-secondary); }
+    [data-theme="light"] .analytics-note { background: rgba(255, 255, 255, 0.8); }
+    [data-theme="light"] .chart-index,
+    [data-theme="light"] .route-controls output { color: #006d8d; }
+    [data-theme="light"] .route-controls label { color: var(--text-primary); }
+    [data-theme="light"] .section-alt { background-color: rgba(224, 238, 243, 0.72); }
+    [data-theme="light"] .tag { background: #e9f2f5; color: #34566a; }
+    [data-theme="light"] .project-card { background: linear-gradient(150deg, #fff, #eff7f9 75%); }
+
+    @media (max-width: 960px) {
+      .nav-bar { height: auto; min-height: 64px; flex-wrap: wrap; padding-top: 10px; gap: 8px; }
+      .nav-right { display: contents; }
       .nav-links {
-        display: none;
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        padding: 4px 0 10px;
       }
+      .nav-tools { margin-left: auto; }
+      section { scroll-margin-top: 145px; }
+      .analytics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 820px) {
       .hero-layout {
         grid-template-columns: 1fr;
       }
@@ -785,21 +877,36 @@
     }
 
     @media (max-width: 560px) {
+      .brand { font-size: 1rem; }
+      .nav-tools .theme-label { display: none; }
+      .lang-btn { padding: 5px 8px; }
       .hero {
         padding: 60px 0;
       }
       .project-grid {
         grid-template-columns: 1fr;
       }
+      .analytics-scroll-hint { display: block; }
       .analytics-grid {
-        grid-template-columns: 1fr;
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 2px 2px 14px;
       }
+      .analytics-grid > .analytics-panel { flex: 0 0 85%; scroll-snap-align: start; }
       .route-dashboard {
         grid-template-columns: 1fr;
       }
       .container {
         padding: 0 20px;
       }
+    }
+    @media (max-width: 380px) {
+      .brand { font-size: 0.875rem; gap: 5px; }
+      .brand-dot { width: 8px; height: 8px; flex-shrink: 0; }
+      .nav-tools { gap: 4px; }
+      .lang-btn { padding: 5px 6px; }
+      .theme-toggle { padding: 6px 8px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -822,16 +929,20 @@
         <span>Rainer Wülling</span>
       </a>
       <div class="nav-right">
-        <ul class="nav-links">
-          <li><a href="#expertise" data-i18n="nav_expertise">Domänenwissen</a></li>
-          <li><a href="#experience" data-i18n="nav_experience">Werdegang</a></li>
-          <li><a href="#projects" data-i18n="nav_projects">Projekte</a></li>
-          <li><a href="#contact" data-i18n="nav_contact">Kontakt</a></li>
-        </ul>
-        <div class="lang-switcher" role="group" aria-label="Language switcher">
-          <button class="lang-btn active" data-lang="de">DE</button>
-          <button class="lang-btn" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="es">ES</button>
+        <nav class="nav-links" aria-label="Portfolio">
+          <a href="#signals" data-i18n="nav_signals">Signale</a>
+          <a href="#expertise" data-i18n="nav_expertise">Domänenwissen</a>
+          <a href="#experience" data-i18n="nav_experience">Werdegang</a>
+          <a href="#projects" data-i18n="nav_projects">Projekte</a>
+          <a href="#contact" data-i18n="nav_contact">Kontakt</a>
+        </nav>
+        <div class="nav-tools">
+          <button class="theme-toggle" type="button" data-theme-toggle hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Hell</span></button>
+          <div class="lang-switcher" role="group" aria-label="Language switcher">
+            <button class="lang-btn active" data-lang="de">DE</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="es">ES</button>
+          </div>
         </div>
       </div>
     </div>
@@ -877,7 +988,7 @@
 
       <div class="stats-row">
         <div class="stat-item">
-          <strong>14+ Jahre</strong>
+          <strong data-i18n="stat_years">14+ Jahre</strong>
           <span data-i18n="stat_bmw">BMW Group (Analytics &amp; Testing)</span>
         </div>
         <div class="stat-item">
@@ -901,25 +1012,26 @@
     </div>
   </section>
 
-  <section class="analytics-strip">
+  <section id="signals" class="analytics-strip" aria-labelledby="signals-heading">
     <div class="container">
       <div class="analytics-heading">
         <div>
           <div class="section-kicker">Engineering / Analytics</div>
-          <h2 data-i18n="analytics_title">Signale sichtbar machen.</h2>
+          <h2 id="signals-heading" data-i18n="analytics_title">Signale sichtbar machen.</h2>
         </div>
         <p class="analytics-note" data-i18n="analytics_note">Illustrative Beispieldaten · keine Messwerte</p>
       </div>
-      <div class="analytics-grid">
+      <p class="analytics-scroll-hint" id="analytics-scroll-hint" data-i18n="analytics_scroll_hint">Weitere Diagramme: wischen, seitlich scrollen oder Pfeiltasten nutzen.</p>
+      <div class="analytics-grid" role="region" aria-labelledby="signals-heading" aria-describedby="analytics-scroll-hint" tabindex="0">
         <article class="analytics-panel">
           <span class="chart-index" aria-hidden="true">01</span>
           <h3 data-i18n="chart_map_title">3D-Kennfeld</h3>
           <p data-i18n="chart_map_desc">Drehzahl × Last × Wirkungsgrad</p>
           <svg viewBox="0 0 230 150" role="img" aria-labelledby="map-title">
-            <title id="map-title">Illustrative 3D efficiency map</title>
+            <title id="map-title" data-i18n="chart_map_alt">Illustratives 3D-Wirkungsgradkennfeld</title>
             <defs>
               <linearGradient id="surface-color" x1="0" y1="1" x2="1" y2="0">
-                <stop stop-color="#15517b"/><stop offset=".55" stop-color="#16a8b4"/><stop offset="1" stop-color="#f2bc62"/>
+                <stop stop-color="#3045a5"/><stop offset=".25" stop-color="#078dd1"/><stop offset=".5" stop-color="#36c8a9"/><stop offset=".75" stop-color="#f8d25f"/><stop offset="1" stop-color="#f07555"/>
               </linearGradient>
             </defs>
             <path d="M22 116L86 137 210 95M22 116V54M86 137V145M210 95V102" fill="none" stroke="#718b9c" stroke-width="1"/>
@@ -936,14 +1048,16 @@
           <h3 data-i18n="chart_hist_title">Histogramm</h3>
           <p data-i18n="chart_hist_desc">Temperaturverteilung</p>
           <svg viewBox="0 0 230 150" role="img" aria-labelledby="hist-title">
-            <title id="hist-title">Illustrative temperature histogram</title>
+            <title id="hist-title" data-i18n="chart_hist_alt">Illustratives Temperaturhistogramm</title>
+            <defs><linearGradient id="hist-color" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#228bd1"/><stop offset=".55" stop-color="#53dfc0"/><stop offset="1" stop-color="#ffc46c"/></linearGradient></defs>
             <path d="M29 20V121H216M29 88H216M29 55H216M29 22H216" fill="none" stroke="#405968" stroke-opacity=".6"/>
-            <g fill="#43c4d6">
-              <path opacity=".36" d="M38 109h14v12H38zM57 99h14v22H57z"/>
-              <path opacity=".55" d="M76 78h14v43H76zM95 53h14v68H95z"/>
-              <path opacity=".9" d="M114 34h14v87h-14zM133 57h14v64h-14z"/>
-              <path opacity=".55" d="M152 80h14v41h-14zM171 101h14v20h-14zM190 111h14v10h-14z"/>
+            <g fill="url(#hist-color)">
+              <path opacity=".65" d="M38 109h14v12H38zM57 99h14v22H57z"/>
+              <path opacity=".8" d="M76 78h14v43H76zM95 53h14v68H95z"/>
+              <path d="M114 34h14v87h-14zM133 57h14v64h-14z"/>
+              <path opacity=".8" d="M152 80h14v41h-14zM171 101h14v20h-14zM190 111h14v10h-14z"/>
             </g>
+            <path d="M38 111C60 103 72 92 85 77S111 29 121 34 145 73 159 81 186 107 204 112" fill="none" stroke="#fff1ba" stroke-width="1.5" opacity=".8"/>
             <text x="27" y="138">40</text><text x="104" y="138">80</text><text x="185" y="138">120 °C</text>
           </svg>
         </article>
@@ -952,32 +1066,19 @@
           <h3 data-i18n="chart_signal_title">y(t)-Signalverlauf</h3>
           <p data-i18n="chart_signal_desc">Zeitreihen im Vergleich</p>
           <svg viewBox="0 0 230 150" role="img" aria-labelledby="signal-title">
-            <title id="signal-title">Illustrative time series</title>
+            <title id="signal-title" data-i18n="chart_signal_alt">Illustrative Zeitreihen</title>
             <path d="M27 20V121H216M27 88H216M27 55H216M27 22H216M74 20V121M121 20V121M168 20V121" fill="none" stroke="#405968" stroke-opacity=".6"/>
             <path d="M28 103L41 95 53 99 65 85 77 89 89 64 101 68 113 54 125 62 137 49 149 55 161 39 173 45 185 32 197 38 214 27" fill="none" stroke="#55d5e6" stroke-width="2.5"/>
             <path d="M28 109L41 105 53 101 65 107 77 94 89 98 101 89 113 94 125 78 137 85 149 76 161 80 173 68 185 72 197 62 214 65" fill="none" stroke="#f4b65f" stroke-width="2"/>
+            <path d="M28 112L41 110 53 106 65 100 77 103 89 98 101 102 113 92 125 96 137 89 149 93 161 84 173 86 185 80 197 84 214 75" fill="none" stroke="#b09af8" stroke-width="1.6"/>
             <text x="26" y="138">0</text><text x="109" y="138">30</text><text x="191" y="138">60 s</text>
           </svg>
         </article>
         <article class="analytics-panel">
           <span class="chart-index" aria-hidden="true">04</span>
           <h3 data-i18n="chart_route_title">GPS-Route in der Stadt</h3>
-          <p data-i18n="chart_route_desc">Schematische 3D-Stadtansicht</p>
-          <svg viewBox="0 0 300 180" role="img" aria-labelledby="route-title">
-            <title id="route-title" data-i18n="chart_city_alt">Schematische Stadt mit Route</title>
-            <path d="M18 115L150 45 284 112 151 177Z" fill="#112d3b" stroke="#4c7887"/>
-            <path d="M40 104l132 66M74 86l132 66M108 68l132 66M65 139l132-70M101 157l132-70" stroke="#527b89" stroke-opacity=".45" stroke-width="3"/>
-            <g stroke="#77aab4" stroke-width="1">
-              <path d="M49 85V54l24-12 21 10v31L70 96Z" fill="#264d5c"/><path d="M49 54l24-12 21 10-24 13Z" fill="#4a7983"/><path d="M70 65v31" stroke="#8bbcc2"/>
-              <path d="M105 64V25l25-13 22 11v39l-25 13Z" fill="#224959"/><path d="M105 25l25-13 22 11-25 13Z" fill="#4c7c88"/><path d="M127 36v39"/>
-              <path d="M180 94V56l27-14 23 12v38l-27 14Z" fill="#244d5c"/><path d="M180 56l27-14 23 12-27 14Z" fill="#4b7985"/><path d="M203 68v38"/>
-              <path d="M198 133v-24l20-10 19 9v24l-20 11Z" fill="#2a5360"/><path d="M198 109l20-10 19 9-20 10Z" fill="#5a8991"/>
-              <path d="M61 132v-20l19-10 20 10v20l-19 10Z" fill="#234957"/><path d="M61 112l19-10 20 10-19 10Z" fill="#578691"/>
-            </g>
-            <path d="M42 117L84 139 126 116 159 132 190 116 157 100 191 82 223 97 253 113" stroke="#50d9e7" stroke-opacity=".22" stroke-width="9" stroke-linejoin="round"/>
-            <path d="M42 117L84 139 126 116 159 132 190 116 157 100 191 82 223 97 253 113" stroke="#64e3eb" stroke-width="3" stroke-linejoin="round"/>
-            <circle cx="42" cy="117" r="4" fill="#64e3eb"/><circle cx="253" cy="113" r="4" fill="#f5bf73"/>
-          </svg>
+          <p data-i18n="chart_route_desc">Illustrierte 3D-Stadtansicht</p>
+          <img class="analytics-photo" src="assets/analytics-city.jpg" alt="Fiktive 3D-Stadt mit visualisierter Route" data-i18n-alt="chart_city_alt" width="960" height="540" loading="lazy" />
         </article>
         <article class="analytics-panel">
           <span class="chart-index" aria-hidden="true">05</span>
@@ -1022,7 +1123,10 @@
             <span class="route-chart-title" data-i18n="route_map_label">Schematische GPS-Route</span>
             <svg id="route-map" viewBox="0 0 360 175" role="img" aria-labelledby="route-map-title">
               <title id="route-map-title" data-i18n="route_map_label">Schematische GPS-Route</title>
-              <path d="M0 50L150 175M50 0L260 175M180 0L360 135M0 150L300 0M75 175L360 30M200 175L360 95" stroke="#284a58" stroke-width="5"/>
+              <path d="M0 0h360v175H0z" fill="#102b37"/>
+              <path d="M8 13h48l28 22-24 12-52-12zM212 8h55l37 28-32 16zM12 114l35-17 42 35-33 17zM254 111l45-22 49 37v38h-23z" fill="#214846"/>
+              <path d="M0 50L150 175M50 0L260 175M180 0L360 135M0 150L300 0M75 175L360 30M200 175L360 95" stroke="#4a6672" stroke-width="9"/>
+              <path d="M0 50L150 175M50 0L260 175M180 0L360 135M0 150L300 0M75 175L360 30M200 175L360 95" stroke="#a2bcc3" stroke-opacity=".28" stroke-width="1" stroke-dasharray="6 6"/>
               <polyline id="route-line" fill="none" stroke="#55d5e6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
               <g id="route-points"></g>
               <circle id="route-marker" class="route-marker" r="6"/>
@@ -1136,15 +1240,15 @@
 
       <div class="timeline">
         <!-- Item 1 -->
-        <div class="timeline-item open" onclick="toggleTimeline(this)">
-          <div class="timeline-top">
-            <div>
-              <div class="timeline-period" data-i18n="tl1_period">Jan. 2023 – Heute · München</div>
-              <div class="timeline-role" data-i18n="tl1_role">Specialist Data Governance &amp; Transformation (Data Analyst)</div>
-              <div class="timeline-company">BMW Group</div>
-            </div>
+        <details class="timeline-item" open>
+          <summary class="timeline-top">
+            <span class="timeline-summary-main">
+              <span class="timeline-period" data-i18n="tl1_period">Jan. 2023 – Heute · München</span>
+              <span class="timeline-role" data-i18n="tl1_role">Specialist Data Governance &amp; Transformation (Data Analyst)</span>
+              <span class="timeline-company">BMW Group</span>
+            </span>
             <span class="timeline-toggle" data-i18n="tl_toggle">Details +/-</span>
-          </div>
+          </summary>
           <div class="timeline-details">
             <ul>
               <li data-i18n="tl1_b1">Analyse großskaliger Fahrzeug-, Diagnose- (UDS, OBD) und Sensor-/Loggerdaten mit Python, SQL und Excel zur Anomalie- und Ursachenerkennung.</li>
@@ -1152,18 +1256,18 @@
               <li data-i18n="tl1_b3">Aufbau von Data-Governance- und Datenqualitäts-Frameworks als verlässliche Basis für Engineering- und Analytics-Teams.</li>
             </ul>
           </div>
-        </div>
+        </details>
 
         <!-- Item 2 -->
-        <div class="timeline-item" onclick="toggleTimeline(this)">
-          <div class="timeline-top">
-            <div>
-              <div class="timeline-period" data-i18n="tl2_period">Okt. 2012 – Dez. 2022 · München</div>
-              <div class="timeline-role" data-i18n="tl2_role">Test &amp; Validation Engineer</div>
-              <div class="timeline-company">BMW Group</div>
-            </div>
+        <details class="timeline-item">
+          <summary class="timeline-top">
+            <span class="timeline-summary-main">
+              <span class="timeline-period" data-i18n="tl2_period">Okt. 2012 – Dez. 2022 · München</span>
+              <span class="timeline-role" data-i18n="tl2_role">Test &amp; Validation Engineer</span>
+              <span class="timeline-company">BMW Group</span>
+            </span>
             <span class="timeline-toggle" data-i18n="tl_toggle">Details +/-</span>
-          </div>
+          </summary>
           <div class="timeline-details">
             <ul>
               <li data-i18n="tl2_b1">Erprobung und Validierung von Gesamtfahrzeug- und Antriebsstrangsystemen unter realen und extremen Klimabedingungen.</li>
@@ -1171,78 +1275,78 @@
               <li data-i18n="tl2_b3">Versuchsleitung internationaler Fahrzeugerprobungen in Europa inklusive Planung, Koordination und Durchführung.</li>
             </ul>
           </div>
-        </div>
+        </details>
 
         <!-- Item 3 -->
-        <div class="timeline-item" onclick="toggleTimeline(this)">
-          <div class="timeline-top">
-            <div>
-              <div class="timeline-period" data-i18n="tl3_period">Aug. 2010 – Sep. 2012 · Raum Stuttgart</div>
-              <div class="timeline-role" data-i18n="tl3_role">Development &amp; Test Engineer</div>
-              <div class="timeline-company">AVL</div>
-            </div>
+        <details class="timeline-item">
+          <summary class="timeline-top">
+            <span class="timeline-summary-main">
+              <span class="timeline-period" data-i18n="tl3_period">Aug. 2010 – Sep. 2012 · Raum Stuttgart</span>
+              <span class="timeline-role" data-i18n="tl3_role">Development &amp; Test Engineer</span>
+              <span class="timeline-company">AVL</span>
+            </span>
             <span class="timeline-toggle" data-i18n="tl_toggle">Details +/-</span>
-          </div>
+          </summary>
           <div class="timeline-details">
             <ul>
               <li data-i18n="tl3_b1">Entwicklung und Validierung von Doppelkupplungsgetrieben am Prüfstand und im Gesamtfahrzeug.</li>
               <li data-i18n="tl3_b2">Weltweite Root-Cause-Analyse von Feld- und Kundenbeanstandungen anhand von Diagnose- und Messdaten.</li>
             </ul>
           </div>
-        </div>
+        </details>
 
         <!-- Item 4 -->
-        <div class="timeline-item" onclick="toggleTimeline(this)">
-          <div class="timeline-top">
-            <div>
-              <div class="timeline-period" data-i18n="tl4_period">Juni 2006 – Juli 2010 · München</div>
-              <div class="timeline-role" data-i18n="tl4_role">Test Engineer</div>
-              <div class="timeline-company">Bertrandt AG</div>
-            </div>
+        <details class="timeline-item">
+          <summary class="timeline-top">
+            <span class="timeline-summary-main">
+              <span class="timeline-period" data-i18n="tl4_period">Juni 2006 – Juli 2010 · München</span>
+              <span class="timeline-role" data-i18n="tl4_role">Test Engineer</span>
+              <span class="timeline-company">Bertrandt AG</span>
+            </span>
             <span class="timeline-toggle" data-i18n="tl_toggle">Details +/-</span>
-          </div>
+          </summary>
           <div class="timeline-details">
             <ul>
               <li data-i18n="tl4_b1">Gesamtfahrzeugerprobung mit Schwerpunkt Antriebsstrang/Getriebe, Dauerhaltbarkeit, Zuverlässigkeit und Kühlung.</li>
               <li data-i18n="tl4_b2">Durchführung von Dauerlauf- und Extremklima-Programmen inklusive Messdatenerfassung und -auswertung.</li>
             </ul>
           </div>
-        </div>
+        </details>
 
         <!-- Item 5 -->
-        <div class="timeline-item" onclick="toggleTimeline(this)">
-          <div class="timeline-top">
-            <div>
-              <div class="timeline-period" data-i18n="tl5_period">2001 – 2006 · Osnabrück &amp; Stuttgart</div>
-              <div class="timeline-role" data-i18n="tl5_role">Dipl.-Ing. (FH) Fahrzeugtechnik / Automotive Engineering</div>
-              <div class="timeline-company" data-i18n="tl5_company">Hochschule Osnabrück (inkl. Praxissemester Daimler AG)</div>
-            </div>
+        <details class="timeline-item">
+          <summary class="timeline-top">
+            <span class="timeline-summary-main">
+              <span class="timeline-period" data-i18n="tl5_period">2001 – 2006 · Osnabrück &amp; Stuttgart</span>
+              <span class="timeline-role" data-i18n="tl5_role">Dipl.-Ing. (FH) Fahrzeugtechnik / Automotive Engineering</span>
+              <span class="timeline-company" data-i18n="tl5_company">Hochschule Osnabrück (inkl. Praxissemester Daimler AG)</span>
+            </span>
             <span class="timeline-toggle" data-i18n="tl_toggle">Details +/-</span>
-          </div>
+          </summary>
           <div class="timeline-details">
             <ul>
               <li data-i18n="tl5_b1">Diplomarbeit in Kooperation mit Schimmelpfennig &amp; Becke (Münster): Entwicklung einer Einzelradaufhängung für Anhänger mit Fremdkraftanregung.</li>
               <li data-i18n="tl5_b2">Ingenieurpraktikum bei der Daimler AG (Stuttgart): Dauerhaltbarkeitserprobung und Messdatenerfassung im Fahrzeug und am Prüfstand.</li>
             </ul>
           </div>
-        </div>
+        </details>
 
         <!-- Item 6 -->
-        <div class="timeline-item" onclick="toggleTimeline(this)">
-          <div class="timeline-top">
-            <div>
-              <div class="timeline-period" data-i18n="tl6_period">1995 – 2001 · Gütersloh / Verl</div>
-              <div class="timeline-role" data-i18n="tl6_role">Ausbildung &amp; Praxis als Kfz-Mechaniker &amp; CNC-Fachkraft</div>
-              <div class="timeline-company">Daimler AG · Stadtwerke Gütersloh · Hüttenhölscher Maschinenbau</div>
-            </div>
+        <details class="timeline-item">
+          <summary class="timeline-top">
+            <span class="timeline-summary-main">
+              <span class="timeline-period" data-i18n="tl6_period">1995 – 2001 · Gütersloh / Verl</span>
+              <span class="timeline-role" data-i18n="tl6_role">Ausbildung &amp; Praxis als Kfz-Mechaniker &amp; CNC-Fachkraft</span>
+              <span class="timeline-company">Daimler AG · Stadtwerke Gütersloh · Hüttenhölscher Maschinenbau</span>
+            </span>
             <span class="timeline-toggle" data-i18n="tl_toggle">Details +/-</span>
-          </div>
+          </summary>
           <div class="timeline-details">
             <ul>
               <li data-i18n="tl6_b1">Praktisches Fundament in Diagnose, Instandhaltung und Überholung von Pkw, Nutzfahrzeugen, Linienbussen und Präzisionsmechanik – direkt an der Hardware.</li>
             </ul>
           </div>
-        </div>
+        </details>
       </div>
     </div>
   </section>
@@ -1256,11 +1360,12 @@
         <p data-i18n="proj_desc">
           Geplante Case Studies mit synthetischen Daten – von Fahrzeugtechnik und Diagnostik bis zu Flughafenprozessen.
         </p>
+        <p class="project-image-note" data-i18n="proj_image_note">Illustrative, KI-generierte Bildmotive</p>
       </div>
 
       <div class="project-grid">
         <article class="project-card">
-          <img class="project-art" src="assets/project-motor.svg" alt="" width="480" height="220" loading="lazy" />
+          <img class="project-art" src="assets/project-motor.jpg" alt="" width="960" height="560" loading="lazy" />
           <div class="project-body">
             <span class="project-status" data-i18n="proj_status">Geplant · Case Study</span>
             <h3 data-i18n="proj1_title">BEV E-Maschine: Thermische Alterung</h3>
@@ -1273,7 +1378,7 @@
           </div>
         </article>
         <article class="project-card">
-          <img class="project-art" src="assets/project-airport.svg" alt="" width="480" height="220" loading="lazy" />
+          <img class="project-art" src="assets/project-airport.jpg" alt="" width="960" height="560" loading="lazy" />
           <div class="project-body">
             <span class="project-status" data-i18n="proj_status">Geplant · Case Study</span>
             <h3 data-i18n="proj2_title">Airport Operations: Turnaround Analytics</h3>
@@ -1286,7 +1391,7 @@
           </div>
         </article>
         <article class="project-card">
-          <img class="project-art" src="assets/project-adas.svg" alt="" width="480" height="220" loading="lazy" />
+          <img class="project-art" src="assets/project-adas.jpg" alt="" width="960" height="540" loading="lazy" />
           <div class="project-body">
             <span class="project-status" data-i18n="proj_status">Geplant · Case Study</span>
             <h3 data-i18n="proj3_title">UDS &amp; ADAS: Ereignisrekonstruktion</h3>
@@ -1309,7 +1414,7 @@
         <div class="section-kicker" data-i18n="cnt_kicker">Zusammenarbeit &amp; Kontakt</div>
         <h2 data-i18n="cnt_title">Offen für neue Herausforderungen in Data &amp; Operational Analytics</h2>
         <p data-i18n="cnt_desc">
-          Verfügbar für Positionen im Raum München / Erding, remote in Europa oder international.
+          Offen für neue Aufgaben vor Ort, hybrid oder remote – auch international und mit der Bereitschaft, für die passende Herausforderung umzuziehen.
         </p>
       </div>
 
@@ -1353,6 +1458,7 @@
   <script>
     const translations = {
       de: {
+        nav_signals: "Signale",
         nav_expertise: "Domänenwissen",
         nav_experience: "Werdegang",
         nav_projects: "Projekte",
@@ -1364,21 +1470,26 @@
         hero_subtitle: "Ich verbinde über 20 Jahre Erfahrung in Fahrzeugtechnik, Erprobung und UDS/OBD-Diagnose mit skalierbarer Datenanalyse in Python, SQL, Power BI und AWS – für belastbare Entscheidungen statt bloßer Zahlen.",
         hero_cta_primary: "Werdegang & Domänenwissen",
         hero_cta_secondary: "Projekte entdecken",
+        stat_years: "14+ Jahre",
         stat_bmw: "BMW Group (Analytics & Testing)",
         stat_stack: "Skalierbare Daten-Workflows",
         stat_diag: "Tiefe System- & Signalexpertise",
         stat_lang: "International & Remote-ready",
         analytics_title: "Signale sichtbar machen.",
         analytics_note: "Illustrative Beispieldaten · keine Messwerte",
+        analytics_scroll_hint: "Weitere Diagramme: wischen, seitlich scrollen oder Pfeiltasten nutzen.",
         chart_map_title: "3D-Kennfeld",
         chart_map_desc: "Drehzahl × Last × Wirkungsgrad",
+        chart_map_alt: "Illustratives 3D-Wirkungsgradkennfeld",
         chart_hist_title: "Histogramm",
         chart_hist_desc: "Temperaturverteilung",
+        chart_hist_alt: "Illustratives Temperaturhistogramm",
         chart_signal_title: "y(t)-Signalverlauf",
         chart_signal_desc: "Zeitreihen im Vergleich",
+        chart_signal_alt: "Illustrative Zeitreihen",
         chart_route_title: "GPS-Route in der Stadt",
-        chart_route_desc: "Schematische 3D-Stadtansicht",
-        chart_city_alt: "Schematische Stadt mit Route",
+        chart_route_desc: "Illustrierte 3D-Stadtansicht",
+        chart_city_alt: "Fiktive 3D-Stadt mit visualisierter Route",
         chart_rain_title: "Rainflow-Matrix",
         chart_rain_desc: "Lastzyklen nach Mittelwert und Amplitude",
         chart_rain_alt: "Schematische Rainflow-Zählmatrix",
@@ -1439,6 +1550,7 @@
         proj_kicker: "Portfolio & Case Studies",
         proj_title: "Drei Perspektiven. Ein Ansatz: Daten verstehen.",
         proj_desc: "Geplante Case Studies mit synthetischen Daten – von Fahrzeugtechnik und Diagnostik bis zu Flughafenprozessen.",
+        proj_image_note: "Illustrative, KI-generierte Bildmotive",
         proj_status: "Geplant · Case Study",
         proj_details: "Projektidee ansehen",
         proj1_title: "BEV E-Maschine: Thermische Alterung",
@@ -1452,7 +1564,7 @@
         proj3_detail: "Geplant: synthetische UDS-Antworten dekodieren und mit Sensordaten in einer Ereignis-Timeline untersuchen – einschließlich der physikalischen Grenzen.",
         cnt_kicker: "Zusammenarbeit & Kontakt",
         cnt_title: "Offen für neue Herausforderungen in Data & Operational Analytics",
-        cnt_desc: "Verfügbar für Positionen im Raum München / Erding, remote in Europa oder international.",
+        cnt_desc: "Offen für neue Aufgaben vor Ort, hybrid oder remote – auch international und mit der Bereitschaft, für die passende Herausforderung umzuziehen.",
         cnt_card1_title: "Direkter Kontakt",
         cnt_card1_desc: "Ich freue mich über den Austausch zu Rollen in Data Analytics, Operational Analytics sowie Technical Validation & Diagnostics.",
         cnt_card2_title: "Sprachen & Einsatzorte",
@@ -1462,6 +1574,7 @@
         lang_es: "🇪🇸 Spanisch · Gute Kenntnisse"
       },
       en: {
+        nav_signals: "Signals",
         nav_expertise: "Domain Expertise",
         nav_experience: "Experience",
         nav_projects: "Projects",
@@ -1473,21 +1586,26 @@
         hero_subtitle: "I combine 20+ years of hands-on experience in automotive engineering, testing, and UDS/OBD diagnostics with scalable data analytics in Python, SQL, Power BI, and AWS — turning complex sensor data into actionable decisions.",
         hero_cta_primary: "Experience & Domain Expertise",
         hero_cta_secondary: "Explore Projects",
+        stat_years: "14+ years",
         stat_bmw: "BMW Group (Analytics & Testing)",
         stat_stack: "Scalable Data Workflows",
         stat_diag: "Deep System & Signal Expertise",
         stat_lang: "International & Remote-ready",
         analytics_title: "Making signals visible.",
         analytics_note: "Illustrative sample data · not measurements",
+        analytics_scroll_hint: "More charts: swipe, scroll sideways or use the arrow keys.",
         chart_map_title: "3D characteristic map",
         chart_map_desc: "Speed × load × efficiency",
+        chart_map_alt: "Illustrative 3D efficiency map",
         chart_hist_title: "Histogram",
         chart_hist_desc: "Temperature distribution",
+        chart_hist_alt: "Illustrative temperature histogram",
         chart_signal_title: "y(t) signal plot",
         chart_signal_desc: "Comparing time series",
+        chart_signal_alt: "Illustrative time series",
         chart_route_title: "GPS route through the city",
-        chart_route_desc: "Schematic 3D city view",
-        chart_city_alt: "Schematic city with route",
+        chart_route_desc: "Illustrated 3D city view",
+        chart_city_alt: "Fictional 3D city with a visualized route",
         chart_rain_title: "Rainflow matrix",
         chart_rain_desc: "Load cycles by mean and amplitude",
         chart_rain_alt: "Illustrative rainflow count matrix",
@@ -1548,6 +1666,7 @@
         proj_kicker: "Portfolio & Case Studies",
         proj_title: "Three perspectives. One approach: understanding data.",
         proj_desc: "Planned case studies using synthetic data – from vehicle engineering and diagnostics to airport operations.",
+        proj_image_note: "Illustrative, AI-generated imagery",
         proj_status: "Planned · Case Study",
         proj_details: "Explore the project idea",
         proj1_title: "BEV Electric Motor: Thermal Aging",
@@ -1561,7 +1680,7 @@
         proj3_detail: "Planned: decode synthetic UDS responses and investigate them alongside sensor data in an event timeline, including the physical limits.",
         cnt_kicker: "Collaboration & Contact",
         cnt_title: "Open to new challenges in Data & Operational Analytics",
-        cnt_desc: "Available for roles in the Greater Munich / Erding area, remote across Europe, or international opportunities.",
+        cnt_desc: "Open to new opportunities on-site, hybrid or remote – including internationally, with a willingness to relocate for the right challenge.",
         cnt_card1_title: "Direct Contact",
         cnt_card1_desc: "I look forward to connecting regarding roles in Data Analytics, Operational Analytics, and Technical Validation & Diagnostics.",
         cnt_card2_title: "Languages & Mobility",
@@ -1571,6 +1690,7 @@
         lang_es: "🇪🇸 Spanish · Good Working Knowledge"
       },
       es: {
+        nav_signals: "Señales",
         nav_expertise: "Experiencia Técnica",
         nav_experience: "Trayectoria",
         nav_projects: "Proyectos",
@@ -1582,21 +1702,26 @@
         hero_subtitle: "Combino más de 20 años de experiencia en ingeniería automotriz, pruebas y diagnóstico UDS/OBD con análisis de datos escalable en Python, SQL, Power BI y AWS, transformando señales complejas en decisiones técnicas claras.",
         hero_cta_primary: "Trayectoria y Dominio Técnico",
         hero_cta_secondary: "Descubrir proyectos",
+        stat_years: "14+ años",
         stat_bmw: "BMW Group (Analytics & Testing)",
         stat_stack: "Flujos de datos escalables",
         stat_diag: "Diagnóstico y análisis de señales",
         stat_lang: "Internacional y trabajo remoto",
         analytics_title: "Visualizar las señales.",
         analytics_note: "Datos de ejemplo ilustrativos · no son mediciones",
+        analytics_scroll_hint: "Más gráficos: desliza, desplázate lateralmente o usa las teclas de flecha.",
         chart_map_title: "Mapa 3D",
         chart_map_desc: "Régimen × carga × eficiencia",
+        chart_map_alt: "Mapa 3D ilustrativo de eficiencia",
         chart_hist_title: "Histograma",
         chart_hist_desc: "Distribución de temperatura",
+        chart_hist_alt: "Histograma ilustrativo de temperatura",
         chart_signal_title: "Señal y(t)",
         chart_signal_desc: "Comparación de series temporales",
+        chart_signal_alt: "Series temporales ilustrativas",
         chart_route_title: "Ruta GPS por la ciudad",
-        chart_route_desc: "Vista esquemática de una ciudad 3D",
-        chart_city_alt: "Ciudad esquemática con ruta",
+        chart_route_desc: "Vista ilustrada de una ciudad 3D",
+        chart_city_alt: "Ciudad 3D ficticia con una ruta visualizada",
         chart_rain_title: "Matriz rainflow",
         chart_rain_desc: "Ciclos de carga por media y amplitud",
         chart_rain_alt: "Matriz esquemática de recuento rainflow",
@@ -1657,6 +1782,7 @@
         proj_kicker: "Portafolio y Casos de Estudio",
         proj_title: "Tres perspectivas. Un enfoque: comprender los datos.",
         proj_desc: "Casos de estudio previstos con datos sintéticos, desde ingeniería y diagnóstico vehicular hasta operaciones aeroportuarias.",
+        proj_image_note: "Imágenes ilustrativas generadas con IA",
         proj_status: "Previsto · Caso de estudio",
         proj_details: "Ver idea del proyecto",
         proj1_title: "Motor eléctrico BEV: envejecimiento térmico",
@@ -1670,7 +1796,7 @@
         proj3_detail: "Previsto: decodificar respuestas UDS sintéticas y analizarlas junto con datos de sensores en una cronología, incluidos los límites físicos.",
         cnt_kicker: "Colaboración y Contacto",
         cnt_title: "Abierto a nuevos retos en Data & Operational Analytics",
-        cnt_desc: "Disponible para posiciones en Múnich / Erding, trabajo remoto en Europa o proyectos internacionales.",
+        cnt_desc: "Abierto a nuevos retos presenciales, híbridos o remotos, también a nivel internacional y dispuesto a trasladarme por el desafío adecuado.",
         cnt_card1_title: "Contacto Directo",
         cnt_card1_desc: "Estaré encantado de conversar sobre oportunidades en Data Analytics, Operational Analytics y Technical Validation & Diagnostics.",
         cnt_card2_title: "Idiomas y Movilidad",
@@ -1760,6 +1886,11 @@
         }
       });
 
+      document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-alt");
+        if (dict[key]) el.setAttribute("alt", dict[key]);
+      });
+
       document.querySelectorAll(".lang-btn").forEach((btn) => {
         btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
       });
@@ -1769,10 +1900,6 @@
       try {
         localStorage.setItem("rw_lang", lang);
       } catch (e) {}
-    }
-
-    function toggleTimeline(item) {
-      item.classList.toggle("open");
     }
 
     document.querySelectorAll(".lang-btn").forEach((btn) => {
