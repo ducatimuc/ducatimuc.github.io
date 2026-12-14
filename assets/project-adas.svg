@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" fill="none">
+  <defs><linearGradient id="road" x2="0" y2="1"><stop stop-color="#183a4a"/><stop offset="1" stop-color="#07131f"/></linearGradient></defs>
+  <path fill="url(#road)" d="M0 0h480v220H0z"/>
+  <path d="M45 0h390l-61 220H106Z" fill="#112735" stroke="#668b96" stroke-opacity=".45" stroke-width="2"/>
+  <path d="M164 0l38 220M316 0l-38 220" stroke="#7aa3ad" stroke-opacity=".3" stroke-width="2" stroke-dasharray="20 18"/>
+  <path d="M240 0v220" stroke="#90b5bd" stroke-opacity=".2" stroke-width="2" stroke-dasharray="18 15"/>
+  <g transform="translate(200 118)">
+    <path d="M7 25l9-18Q20 1 29 1h22q9 0 13 6l9 18 2 41q0 8-8 8H13q-8 0-8-8Z" fill="#8fb9c2" stroke="#d7f0f0" stroke-width="2"/>
+    <path d="M18 25l5-12q2-4 8-4h18q6 0 8 4l5 12ZM16 49h48l-4 13H20Z" fill="#102c3b"/>
+    <path d="M7 55h10M63 55h10" stroke="#f5b764" stroke-width="4"/>
+  </g>
+  <g transform="translate(211 22) scale(.72)">
+    <path d="M7 25l9-18Q20 1 29 1h22q9 0 13 6l9 18 2 41q0 8-8 8H13q-8 0-8-8Z" fill="#739ba6" stroke="#c5e8e9" stroke-width="2"/>
+    <path d="M18 25l5-12q2-4 8-4h18q6 0 8 4l5 12ZM16 49h48l-4 13H20Z" fill="#102c3b"/>
+    <path d="M7 55h10M63 55h10" stroke="#f17b6e" stroke-width="4"/>
+  </g>
+  <path d="M218 111Q240 95 262 111M208 102Q240 78 272 102M196 93Q240 61 284 93" stroke="#5ce0e7" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <path d="M23 179h24l10-17 10 29 12-40 12 23h48M346 172h110" stroke="#5ce0e7" stroke-opacity=".5" stroke-width="2"/>
+</svg>
