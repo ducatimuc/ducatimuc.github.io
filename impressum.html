@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Impressum | Rainer Wülling</title>
   <meta name="robots" content="noindex, follow" />
+  <script src="assets/theme.js"></script>
   <style>
     :root {
       --bg-primary: #0b1120;
@@ -35,6 +36,9 @@
       font-size: 0.95rem;
     }
     .legal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+    .legal-tools { display: flex; align-items: center; gap: 8px; }
+    .theme-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--border-color); border-radius: 999px; background: var(--bg-card); color: var(--text-primary); font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .theme-toggle[hidden] { display: none; }
     .lang-switcher { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--border-color); border-radius: 999px; }
     .lang-switcher[hidden] { display: none; }
     .lang-btn { border: 0; border-radius: 999px; padding: 5px 10px; background: transparent; color: var(--text-secondary); font-weight: 700; cursor: pointer; }
@@ -77,10 +81,14 @@
       font-size: 0.88rem;
       color: var(--text-secondary);
     }
+    :root[data-theme="light"] { --bg-primary: #f2f7fa; --bg-card: #fff; --border-color: rgba(32, 90, 112, 0.19); --text-primary: #122638; --text-secondary: #435d6e; --accent-cyan: #006d8d; }
+    [data-theme="light"] .highlight-box { background: #e9f2f5; }
+    [data-theme="light"] .lang-btn[aria-pressed="true"] { color: #fff; }
     @media (max-width: 480px) {
       .container { padding: 32px 20px 60px; }
       .legal-card { padding: 24px; }
       h1 { font-size: 1.65rem; }
+      .theme-label { display: none; }
     }
   </style>
   <script src="assets/legal-i18n.js" defer></script>
@@ -89,10 +97,13 @@
   <div class="container">
     <div class="legal-header">
       <a href="index.html" class="back-link" data-i18n="back">← Zurück zur Startseite</a>
-      <div class="lang-switcher" role="group" aria-label="Language" hidden>
-        <button class="lang-btn" type="button" data-lang="de" aria-pressed="true">DE</button>
-        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
-        <button class="lang-btn" type="button" data-lang="es" aria-pressed="false">ES</button>
+      <div class="legal-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle hidden><span class="theme-icon" aria-hidden="true">☀</span><span class="theme-label">Hell</span></button>
+        <div class="lang-switcher" role="group" aria-label="Language" hidden>
+          <button class="lang-btn" type="button" data-lang="de" aria-pressed="true">DE</button>
+          <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button class="lang-btn" type="button" data-lang="es" aria-pressed="false">ES</button>
+        </div>
       </div>
     </div>
 
