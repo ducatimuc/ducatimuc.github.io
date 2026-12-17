@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rainer Wülling | Data Analyst &amp; Validation Engineer</title>
   <meta name="description" content="Rainer Wülling – Data Analyst & Validation Engineer (Dipl.-Ing. FH). Python, SQL, AWS, Power BI, UDS/OBD Diagnostics & Root Cause Analysis." />
+  <link rel="icon" type="image/png" href="assets/site-logo.png" />
   <script src="assets/theme.js"></script>
   <style>
     :root {
@@ -89,12 +90,13 @@
       gap: 10px;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent-cyan);
-      box-shadow: 0 0 10px var(--accent-cyan);
+    .brand-mark {
+      display: block;
+      width: 78px;
+      height: auto;
+      flex: 0 0 auto;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 4px;
     }
 
     .nav-right {
@@ -827,6 +829,11 @@
       margin: 14px 0 0;
     }
 
+    .project-card .project-demo-note {
+      margin: 12px 0 0;
+      font-size: 0.78rem;
+    }
+
     :focus-visible {
       outline: 2px solid #7dd3fc;
       outline-offset: 4px;
@@ -941,7 +948,8 @@
     }
 
     @media (max-width: 560px) {
-      .brand { font-size: 1rem; }
+      .brand { font-size: 1rem; gap: 8px; }
+      .brand-mark { width: 64px; }
       .nav-tools .theme-label { display: none; }
       .lang-btn { padding: 5px 8px; }
       .hero {
@@ -966,8 +974,8 @@
       }
     }
     @media (max-width: 380px) {
-      .brand { font-size: 0.875rem; gap: 5px; }
-      .brand-dot { width: 8px; height: 8px; flex-shrink: 0; }
+      .brand { font-size: 0.875rem; gap: 6px; }
+      .brand-mark { width: 58px; }
       .nav-tools { gap: 4px; }
       .lang-btn { padding: 5px 6px; }
       .theme-toggle { padding: 6px 8px; }
@@ -989,7 +997,7 @@
   <header>
     <div class="container nav-bar">
       <a href="#top" class="brand">
-        <span class="brand-dot"></span>
+        <img class="brand-mark" src="assets/site-logo.png" alt="" width="210" height="94" />
         <span>Rainer Wülling</span>
       </a>
       <div class="nav-right">
@@ -1322,8 +1330,10 @@
           <div class="timeline-details">
             <ul>
               <li data-i18n="tl1_b1">Analyse großskaliger Fahrzeug-, Diagnose- (UDS, OBD) und Sensor-/Loggerdaten mit Python, SQL und Excel zur Anomalie- und Ursachenerkennung.</li>
-              <li data-i18n="tl1_b2">Entwicklung automatisierter Analyse-Workflows, KI-gestützter Skripte (GitHub Copilot) und cloudbasierter Features (AWS) für schnelleres Reporting.</li>
-              <li data-i18n="tl1_b3">Aufbau von Data-Governance- und Datenqualitäts-Frameworks als verlässliche Basis für Engineering- und Analytics-Teams.</li>
+              <li data-i18n="tl1_b2">Entwicklung automatisierter Datenanalyse-Workflows, KI-gestützter Skripte (GitHub Copilot) und cloudbasierter Features (AWS) zur effizienteren Ursachenanalyse und Berichterstellung.</li>
+              <li data-i18n="tl1_b3">Optimierung von Datenpipelines sowie Kalibrierungs- und Parametrisierungsstrategien für komplexe technische Systeme.</li>
+              <li data-i18n="tl1_b4">Aufbau von Data-Governance- und Datenqualitäts-Frameworks für verlässliche Datenströme in Engineering- und Analytics-Teams.</li>
+              <li data-i18n="tl1_b5">Enge funktionsübergreifende Zusammenarbeit mit Erprobung, Entwicklung und operativen Stakeholdern, um komplexe technische Daten in umsetzbare Erkenntnisse zu übersetzen.</li>
             </ul>
           </div>
         </details>
@@ -1332,7 +1342,7 @@
         <details class="timeline-item">
           <summary class="timeline-top">
             <span class="timeline-summary-main">
-              <span class="timeline-period" data-i18n="tl2_period">Okt. 2012 – Dez. 2022 · München</span>
+              <span class="timeline-period" data-i18n="tl2_period">Okt. 2012 – Dez. 2022 · Metropolregion München · Vor Ort</span>
               <span class="timeline-role" data-i18n="tl2_role">Test &amp; Validation Engineer</span>
               <span class="timeline-company">BMW Group</span>
             </span>
@@ -1351,7 +1361,7 @@
         <details class="timeline-item">
           <summary class="timeline-top">
             <span class="timeline-summary-main">
-              <span class="timeline-period" data-i18n="tl3_period">Aug. 2010 – Sep. 2012 · Raum Stuttgart</span>
+              <span class="timeline-period" data-i18n="tl3_period">Aug. 2010 – Sep. 2012 · Stuttgart und Umgebung</span>
               <span class="timeline-role" data-i18n="tl3_role">Development &amp; Test Engineer</span>
               <span class="timeline-company">AVL</span>
             </span>
@@ -1361,6 +1371,7 @@
             <ul>
               <li data-i18n="tl3_b1">Entwicklung und Validierung von Doppelkupplungsgetrieben am Prüfstand und im Gesamtfahrzeug.</li>
               <li data-i18n="tl3_b2">Weltweite Root-Cause-Analyse von Feld- und Kundenbeanstandungen anhand von Diagnose- und Messdaten.</li>
+              <li data-i18n="tl3_b3">Durchführung von Fahrzeugerprobungen unter extremen Klimabedingungen.</li>
             </ul>
           </div>
         </details>
@@ -1369,7 +1380,7 @@
         <details class="timeline-item">
           <summary class="timeline-top">
             <span class="timeline-summary-main">
-              <span class="timeline-period" data-i18n="tl4_period">Juni 2006 – Juli 2010 · München</span>
+              <span class="timeline-period" data-i18n="tl4_period">Juni 2006 – Juli 2010 · Metropolregion München · Vor Ort</span>
               <span class="timeline-role" data-i18n="tl4_role">Test Engineer</span>
               <span class="timeline-company">Bertrandt AG</span>
             </span>
@@ -1377,7 +1388,7 @@
           </summary>
           <div class="timeline-details">
             <ul>
-              <li data-i18n="tl4_b1">Gesamtfahrzeugerprobung mit Schwerpunkt Antriebsstrang/Getriebe, Dauerhaltbarkeit, Zuverlässigkeit und Kühlung.</li>
+              <li data-i18n="tl4_b1">Gesamtfahrzeugerprobung mit Schwerpunkt Antriebsstrang/Getriebe, Dauerhaltbarkeit, Zuverlässigkeit, Komfort und Kühlung.</li>
               <li data-i18n="tl4_b2">Durchführung von Dauerlauf- und Extremklima-Programmen inklusive Messdatenerfassung und -auswertung.</li>
             </ul>
           </div>
@@ -1387,16 +1398,15 @@
         <details class="timeline-item">
           <summary class="timeline-top">
             <span class="timeline-summary-main">
-              <span class="timeline-period" data-i18n="tl5_period">2001 – 2006 · Osnabrück &amp; Stuttgart</span>
+              <span class="timeline-period" data-i18n="tl5_period">2001 – 2006 · Osnabrück</span>
               <span class="timeline-role" data-i18n="tl5_role">Dipl.-Ing. (FH) Fahrzeugtechnik / Automotive Engineering</span>
-              <span class="timeline-company" data-i18n="tl5_company">Hochschule Osnabrück (inkl. Praxissemester Daimler AG)</span>
+              <span class="timeline-company" data-i18n="tl5_company">Hochschule Osnabrück</span>
             </span>
             <span class="timeline-toggle" data-i18n="tl_toggle">Details +/-</span>
           </summary>
           <div class="timeline-details">
             <ul>
               <li data-i18n="tl5_b1">Diplomarbeit in Kooperation mit Schimmelpfennig &amp; Becke (Münster): Entwicklung einer Einzelradaufhängung für Anhänger mit Fremdkraftanregung.</li>
-              <li data-i18n="tl5_b2">Ingenieurpraktikum bei der Daimler AG (Stuttgart): Dauerhaltbarkeitserprobung und Messdatenerfassung im Fahrzeug und am Prüfstand.</li>
             </ul>
           </div>
         </details>
@@ -1405,15 +1415,83 @@
         <details class="timeline-item">
           <summary class="timeline-top">
             <span class="timeline-summary-main">
-              <span class="timeline-period" data-i18n="tl6_period">1995 – 2001 · Gütersloh / Verl</span>
-              <span class="timeline-role" data-i18n="tl6_role">Ausbildung &amp; Praxis als Kfz-Mechaniker &amp; CNC-Fachkraft</span>
-              <span class="timeline-company">Daimler AG · Stadtwerke Gütersloh · Hüttenhölscher Maschinenbau</span>
+              <span class="timeline-period" data-i18n="tl6_period">Jan. 2004 – Aug. 2004 · Region Stuttgart</span>
+              <span class="timeline-role" data-i18n="tl6_role">Engineering Trainee</span>
+              <span class="timeline-company">Daimler AG</span>
             </span>
             <span class="timeline-toggle" data-i18n="tl_toggle">Details +/-</span>
           </summary>
           <div class="timeline-details">
             <ul>
-              <li data-i18n="tl6_b1">Praktisches Fundament in Diagnose, Instandhaltung und Überholung von Pkw, Nutzfahrzeugen, Linienbussen und Präzisionsmechanik – direkt an der Hardware.</li>
+              <li data-i18n="tl6_b1">Dauerhaltbarkeitserprobung von Fahrzeugen sowie Messdatenerfassung in Versuchsfahrzeugen und am Prüfstand.</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Item 7 -->
+        <details class="timeline-item">
+          <summary class="timeline-top">
+            <span class="timeline-summary-main">
+              <span class="timeline-period" data-i18n="tl7_period">Apr. 2001 – Aug. 2001 · Verl</span>
+              <span class="timeline-role" data-i18n="tl7_role">CNC-Fachkraft</span>
+              <span class="timeline-company">Hüttenhölscher Maschinenbau GmbH</span>
+            </span>
+            <span class="timeline-toggle" data-i18n="tl_toggle">Details +/-</span>
+          </summary>
+          <div class="timeline-details">
+            <ul>
+              <li data-i18n="tl7_b1">Bedienung und Einrichtung von CNC-Präzisionsmaschinen.</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Item 8 -->
+        <details class="timeline-item">
+          <summary class="timeline-top">
+            <span class="timeline-summary-main">
+              <span class="timeline-period" data-i18n="tl8_period">Feb. 2001 – März 2001 · Gütersloh</span>
+              <span class="timeline-role" data-i18n="tl8_role">Mechaniker</span>
+              <span class="timeline-company">Motorradhaus Balke &amp; Lehmann</span>
+            </span>
+            <span class="timeline-toggle" data-i18n="tl_toggle">Details +/-</span>
+          </summary>
+          <div class="timeline-details">
+            <ul>
+              <li data-i18n="tl8_b1">Reparatur, Wartung und Überholung von Motorrädern.</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Item 9 -->
+        <details class="timeline-item">
+          <summary class="timeline-top">
+            <span class="timeline-summary-main">
+              <span class="timeline-period" data-i18n="tl9_period">Feb. 1999 – Feb. 2001 · Gütersloh</span>
+              <span class="timeline-role" data-i18n="tl9_role">Kfz-Mechaniker</span>
+              <span class="timeline-company">Stadtwerke Gütersloh GmbH</span>
+            </span>
+            <span class="timeline-toggle" data-i18n="tl_toggle">Details +/-</span>
+          </summary>
+          <div class="timeline-details">
+            <ul>
+              <li data-i18n="tl9_b1">Instandhaltung, Diagnose und Überholung von Nutzfahrzeugen und Stadtbussen.</li>
+            </ul>
+          </div>
+        </details>
+
+        <!-- Item 10 -->
+        <details class="timeline-item">
+          <summary class="timeline-top">
+            <span class="timeline-summary-main">
+              <span class="timeline-period" data-i18n="tl10_period">Sep. 1995 – Jan. 1999 · Gütersloh</span>
+              <span class="timeline-role" data-i18n="tl10_role">Ausbildung zum Kfz-Mechaniker</span>
+              <span class="timeline-company">Daimler AG</span>
+            </span>
+            <span class="timeline-toggle" data-i18n="tl_toggle">Details +/-</span>
+          </summary>
+          <div class="timeline-details">
+            <ul>
+              <li data-i18n="tl10_b1">Berufsausbildung zum Kfz-Mechaniker.</li>
             </ul>
           </div>
         </details>
@@ -1428,7 +1506,7 @@
         <div class="section-kicker" data-i18n="proj_kicker">Portfolio &amp; Case Studies</div>
         <h2 data-i18n="proj_title">Drei Perspektiven. Ein Ansatz: Daten verstehen.</h2>
         <p data-i18n="proj_desc">
-          Geplante Case Studies mit synthetischen Daten – von Fahrzeugtechnik und Diagnostik bis zu Flughafenprozessen.
+          Zwei Case Studies in Planung, dazu eine interaktive Live-Demo zur Ereignisrekonstruktion mit synthetischen Daten.
         </p>
         <p class="project-image-note" data-i18n="proj_image_note">Illustrative, KI-generierte Bildmotive</p>
       </div>
@@ -1463,14 +1541,12 @@
         <article class="project-card">
           <img class="project-art" src="assets/project-adas.jpg" alt="" width="960" height="540" loading="lazy" />
           <div class="project-body">
-            <span class="project-status" data-i18n="proj_status">Geplant · Case Study</span>
+            <span class="project-status" data-i18n="proj3_status">Live-Demo · Prototyp</span>
             <h3 data-i18n="proj3_title">UDS &amp; ADAS: Ereignisrekonstruktion</h3>
-            <p data-i18n="proj3_desc">Diagnose- und Sensordaten verknüpfen, um ein kritisches Bremsereignis nachzuvollziehen.</p>
+            <p data-i18n="proj3_desc">Interaktive Rekonstruktion synthetischer UDS-/ADAS-Ereignisse mit synchronisierten GPS-, Sensor- und Diagnosedaten.</p>
             <div class="tag-list"><span class="tag">Python</span><span class="tag">UDS / CAN</span><span class="tag">ADAS</span></div>
-            <details>
-              <summary data-i18n="proj_details">Projektidee ansehen</summary>
-              <p data-i18n="proj3_detail">Geplant: synthetische UDS-Antworten dekodieren und mit Sensordaten in einer Ereignis-Timeline untersuchen – einschließlich der physikalischen Grenzen.</p>
-            </details>
+            <a class="btn btn-secondary" href="https://rainer-uds-adas-event-reconstruction.onrender.com" target="_blank" rel="noopener noreferrer" data-i18n="proj3_demo_link">Live-Demo öffnen ↗</a>
+            <p class="project-demo-note" data-i18n="proj3_demo_note">Öffentliche Demo mit synthetischen Beispieldaten. Bitte keine realen oder vertraulichen Daten hochladen. Der kostenlose Dienst kann nach Inaktivität kurz zum Aufwachen brauchen.</p>
           </div>
         </article>
       </div>
@@ -1600,34 +1676,49 @@
         tl1_period: "Jan. 2023 – Heute · München",
         tl1_role: "Specialist Data Governance & Transformation (Data Analyst)",
         tl1_b1: "Analyse großskaliger Fahrzeug-, Diagnose- (UDS, OBD) und Sensor-/Loggerdaten mit Python, SQL und Excel zur Anomalie- und Ursachenerkennung.",
-        tl1_b2: "Entwicklung automatisierter Analyse-Workflows, KI-gestützter Skripte (GitHub Copilot) und cloudbasierter Features (AWS) für schnelleres Reporting.",
-        tl1_b3: "Aufbau von Data-Governance- und Datenqualitäts-Frameworks als verlässliche Basis für Engineering- und Analytics-Teams.",
-        tl2_period: "Okt. 2012 – Dez. 2022 · München",
+        tl1_b2: "Entwicklung automatisierter Datenanalyse-Workflows, KI-gestützter Skripte (GitHub Copilot) und cloudbasierter Features (AWS) zur effizienteren Ursachenanalyse und Berichterstellung.",
+        tl1_b3: "Optimierung von Datenpipelines sowie Kalibrierungs- und Parametrisierungsstrategien für komplexe technische Systeme.",
+        tl1_b4: "Aufbau von Data-Governance- und Datenqualitäts-Frameworks für verlässliche Datenströme in Engineering- und Analytics-Teams.",
+        tl1_b5: "Enge funktionsübergreifende Zusammenarbeit mit Erprobung, Entwicklung und operativen Stakeholdern, um komplexe technische Daten in umsetzbare Erkenntnisse zu übersetzen.",
+        tl2_period: "Okt. 2012 – Dez. 2022 · Metropolregion München · Vor Ort",
         tl2_role: "Test & Validation Engineer",
         tl2_b1: "Erprobung und Validierung von Gesamtfahrzeug- und Antriebsstrangsystemen unter realen und extremen Klimabedingungen.",
         tl2_b2: "Root-Cause-Analyse komplexer Systemfehler mittels strukturierter Tests, Messtechnik (ETAS INCA, CANape) und Messdatenauswertung.",
         tl2_b3: "Versuchsleitung internationaler Fahrzeugerprobungen in Europa inklusive Planung, Koordination und Durchführung.",
-        tl3_period: "Aug. 2010 – Sep. 2012 · Raum Stuttgart",
+        tl3_period: "Aug. 2010 – Sep. 2012 · Stuttgart und Umgebung",
         tl3_role: "Development & Test Engineer",
         tl3_b1: "Entwicklung und Validierung von Doppelkupplungsgetrieben am Prüfstand und im Gesamtfahrzeug.",
         tl3_b2: "Weltweite Root-Cause-Analyse von Feld- und Kundenbeanstandungen anhand von Diagnose- und Messdaten.",
-        tl4_period: "Juni 2006 – Juli 2010 · München",
+        tl3_b3: "Durchführung von Fahrzeugerprobungen unter extremen Klimabedingungen.",
+        tl4_period: "Juni 2006 – Juli 2010 · Metropolregion München · Vor Ort",
         tl4_role: "Test Engineer",
-        tl4_b1: "Gesamtfahrzeugerprobung mit Schwerpunkt Antriebsstrang/Getriebe, Dauerhaltbarkeit, Zuverlässigkeit und Kühlung.",
+        tl4_b1: "Gesamtfahrzeugerprobung mit Schwerpunkt Antriebsstrang/Getriebe, Dauerhaltbarkeit, Zuverlässigkeit, Komfort und Kühlung.",
         tl4_b2: "Durchführung von Dauerlauf- und Extremklima-Programmen inklusive Messdatenerfassung und -auswertung.",
-        tl5_period: "2001 – 2006 · Osnabrück & Stuttgart",
+        tl5_period: "2001 – 2006 · Osnabrück",
         tl5_role: "Dipl.-Ing. (FH) Fahrzeugtechnik / Automotive Engineering",
-        tl5_company: "Hochschule Osnabrück (inkl. Praxissemester Daimler AG)",
+        tl5_company: "Hochschule Osnabrück",
         tl5_b1: "Diplomarbeit in Kooperation mit Schimmelpfennig & Becke (Münster): Entwicklung einer Einzelradaufhängung für Anhänger mit Fremdkraftanregung.",
-        tl5_b2: "Ingenieurpraktikum bei der Daimler AG (Stuttgart): Dauerhaltbarkeitserprobung und Messdatenerfassung im Fahrzeug und am Prüfstand.",
-        tl6_period: "1995 – 2001 · Gütersloh / Verl",
-        tl6_role: "Ausbildung & Praxis als Kfz-Mechaniker & CNC-Fachkraft",
-        tl6_b1: "Praktisches Fundament in Diagnose, Instandhaltung und Überholung von Pkw, Nutzfahrzeugen, Linienbussen und Präzisionsmechanik – direkt an der Hardware.",
+        tl6_period: "Jan. 2004 – Aug. 2004 · Region Stuttgart",
+        tl6_role: "Engineering Trainee",
+        tl6_b1: "Dauerhaltbarkeitserprobung von Fahrzeugen sowie Messdatenerfassung in Versuchsfahrzeugen und am Prüfstand.",
+        tl7_period: "Apr. 2001 – Aug. 2001 · Verl",
+        tl7_role: "CNC-Fachkraft",
+        tl7_b1: "Bedienung und Einrichtung von CNC-Präzisionsmaschinen.",
+        tl8_period: "Feb. 2001 – März 2001 · Gütersloh",
+        tl8_role: "Mechaniker",
+        tl8_b1: "Reparatur, Wartung und Überholung von Motorrädern.",
+        tl9_period: "Feb. 1999 – Feb. 2001 · Gütersloh",
+        tl9_role: "Kfz-Mechaniker",
+        tl9_b1: "Instandhaltung, Diagnose und Überholung von Nutzfahrzeugen und Stadtbussen.",
+        tl10_period: "Sep. 1995 – Jan. 1999 · Gütersloh",
+        tl10_role: "Ausbildung zum Kfz-Mechaniker",
+        tl10_b1: "Berufsausbildung zum Kfz-Mechaniker.",
         proj_kicker: "Portfolio & Case Studies",
         proj_title: "Drei Perspektiven. Ein Ansatz: Daten verstehen.",
-        proj_desc: "Geplante Case Studies mit synthetischen Daten – von Fahrzeugtechnik und Diagnostik bis zu Flughafenprozessen.",
+        proj_desc: "Zwei Case Studies in Planung, dazu eine interaktive Live-Demo zur Ereignisrekonstruktion mit synthetischen Daten.",
         proj_image_note: "Illustrative, KI-generierte Bildmotive",
         proj_status: "Geplant · Case Study",
+        proj3_status: "Live-Demo · Prototyp",
         proj_details: "Projektidee ansehen",
         proj1_title: "BEV E-Maschine: Thermische Alterung",
         proj1_desc: "Flottentelemetrie nutzen, um Temperaturkollektive und die thermische Alterung der Wicklungsisolation zu untersuchen.",
@@ -1636,8 +1727,9 @@
         proj2_desc: "Bodenprozesse und Verspätungsketten an einem simulierten Flughafen-Hub analysieren.",
         proj2_detail: "Geplant: simulierte Flugbewegungen, Engpass- und KPI-Analysen sowie ein Dashboard für die Bewertung von Abfertigungsprozessen.",
         proj3_title: "UDS & ADAS: Ereignisrekonstruktion",
-        proj3_desc: "Diagnose- und Sensordaten verknüpfen, um ein kritisches Bremsereignis nachzuvollziehen.",
-        proj3_detail: "Geplant: synthetische UDS-Antworten dekodieren und mit Sensordaten in einer Ereignis-Timeline untersuchen – einschließlich der physikalischen Grenzen.",
+        proj3_desc: "Interaktive Rekonstruktion synthetischer UDS-/ADAS-Ereignisse mit synchronisierten GPS-, Sensor- und Diagnosedaten.",
+        proj3_demo_link: "Live-Demo öffnen ↗",
+        proj3_demo_note: "Öffentliche Demo mit synthetischen Beispieldaten. Bitte keine realen oder vertraulichen Daten hochladen. Der kostenlose Dienst kann nach Inaktivität kurz zum Aufwachen brauchen.",
         cnt_kicker: "Zusammenarbeit & Kontakt",
         cnt_title: "Offen für neue Herausforderungen in Data & Operational Analytics",
         cnt_desc: "Offen für neue Aufgaben vor Ort, hybrid oder remote – auch international und mit der Bereitschaft, für die passende Herausforderung umzuziehen.",
@@ -1722,34 +1814,49 @@
         tl1_period: "Jan 2023 – Present · Munich",
         tl1_role: "Specialist Data Governance & Transformation (Data Analyst)",
         tl1_b1: "Analysis of large-scale vehicle, diagnostic (UDS, OBD), and sensor/logger data using Python, SQL, and Excel to identify anomalies and root causes.",
-        tl1_b2: "Development of automated analysis workflows, AI-assisted scripts (GitHub Copilot), and cloud-based features (AWS) to streamline reporting.",
-        tl1_b3: "Establishment of data governance and quality frameworks to guarantee reliable data streams for engineering and analytics teams.",
-        tl2_period: "Oct 2012 – Dec 2022 · Munich",
+        tl1_b2: "Development of automated data analysis workflows, AI-assisted scripts (GitHub Copilot), and cloud-based AWS features to streamline root-cause analysis and reporting.",
+        tl1_b3: "Optimization of data pipelines, calibration, and parameterization strategies across complex technical systems.",
+        tl1_b4: "Establishment of data governance and quality frameworks to ensure high-fidelity data streams for engineering and analytics teams.",
+        tl1_b5: "Cross-functional collaboration with testing, development, and operational stakeholders to translate complex technical data into actionable insights.",
+        tl2_period: "Oct 2012 – Dec 2022 · Munich metropolitan area · On-site",
         tl2_role: "Test & Validation Engineer",
         tl2_b1: "Validation and testing of complete vehicle and powertrain systems under real-world and extreme climatic conditions.",
         tl2_b2: "Root-cause analysis of complex system issues through structured testing, measurement technology (ETAS INCA, CANape), and data evaluation.",
         tl2_b3: "Lead engineer for international vehicle test drives across Europe, including test planning, coordination, and execution.",
-        tl3_period: "Aug 2010 – Sep 2012 · Stuttgart Area",
+        tl3_period: "Aug 2010 – Sep 2012 · Stuttgart and surrounding area",
         tl3_role: "Development & Test Engineer",
         tl3_b1: "Development and validation of dual-clutch transmission systems on test benches and in complete vehicles.",
         tl3_b2: "Worldwide root-cause analysis of field and customer vehicle issues using diagnostic and measurement data.",
-        tl4_period: "Jun 2006 – Jul 2010 · Munich",
+        tl3_b3: "Vehicle testing under extreme climatic conditions.",
+        tl4_period: "Jun 2006 – Jul 2010 · Munich metropolitan area · On-site",
         tl4_role: "Test Engineer",
-        tl4_b1: "Complete vehicle testing focused on driveline/transmission functionality, durability, reliability, and cooling.",
+        tl4_b1: "Complete vehicle testing focused on driveline/transmission functionality, durability, reliability, comfort, and cooling.",
         tl4_b2: "Execution of endurance and extreme-climate test programs, including measurement data acquisition and evaluation.",
-        tl5_period: "2001 – 2006 · Osnabrück & Stuttgart",
+        tl5_period: "2001 – 2006 · Osnabrück",
         tl5_role: "Dipl.-Ing. (FH) Automotive Engineering",
-        tl5_company: "Osnabrück University of Applied Sciences (incl. Daimler AG Internship)",
+        tl5_company: "Osnabrück University of Applied Sciences",
         tl5_b1: "Diploma Thesis in cooperation with Schimmelpfennig & Becke (Münster): Development of an independent suspension for trailers with external force excitation.",
-        tl5_b2: "Engineering internship at Daimler AG (Stuttgart): Vehicle durability testing and measurement data acquisition on test benches and in vehicles.",
-        tl6_period: "1995 – 2001 · Gütersloh / Verl",
-        tl6_role: "Automotive Mechanic & CNC Precision Machinery",
-        tl6_b1: "Hands-on foundation in diagnostics, maintenance, and overhaul of passenger cars, commercial vehicles, municipal buses, and CNC machinery.",
+        tl6_period: "Jan 2004 – Aug 2004 · Stuttgart Region",
+        tl6_role: "Engineering Trainee",
+        tl6_b1: "Vehicle durability testing and measurement data acquisition in test vehicles and on test benches.",
+        tl7_period: "Apr 2001 – Aug 2001 · Verl",
+        tl7_role: "CNC Operator",
+        tl7_b1: "Operation and setup of CNC precision machinery.",
+        tl8_period: "Feb 2001 – Mar 2001 · Gütersloh",
+        tl8_role: "Mechanic",
+        tl8_b1: "Repair, maintenance, and overhaul of motorcycles.",
+        tl9_period: "Feb 1999 – Feb 2001 · Gütersloh",
+        tl9_role: "Automobile Mechanic",
+        tl9_b1: "Maintenance, diagnostics, and overhaul of commercial vehicles and municipal buses.",
+        tl10_period: "Sep 1995 – Jan 1999 · Gütersloh",
+        tl10_role: "Automobile Mechanic Trainee",
+        tl10_b1: "Vocational training as an automobile mechanic.",
         proj_kicker: "Portfolio & Case Studies",
         proj_title: "Three perspectives. One approach: understanding data.",
-        proj_desc: "Planned case studies using synthetic data – from vehicle engineering and diagnostics to airport operations.",
+        proj_desc: "Two case studies are in planning, alongside an interactive event-reconstruction demo using synthetic data.",
         proj_image_note: "Illustrative, AI-generated imagery",
         proj_status: "Planned · Case Study",
+        proj3_status: "Live demo · Prototype",
         proj_details: "Explore the project idea",
         proj1_title: "BEV Electric Motor: Thermal Aging",
         proj1_desc: "Use fleet telemetry to explore temperature distributions and thermal aging of winding insulation.",
@@ -1758,8 +1865,9 @@
         proj2_desc: "Analyze ground operations and delay propagation at a simulated airport hub.",
         proj2_detail: "Planned: simulated flight movements, bottleneck and KPI analyses, and a dashboard to evaluate turnaround processes.",
         proj3_title: "UDS & ADAS: Event Reconstruction",
-        proj3_desc: "Combine diagnostic and sensor data to reconstruct a critical braking event.",
-        proj3_detail: "Planned: decode synthetic UDS responses and investigate them alongside sensor data in an event timeline, including the physical limits.",
+        proj3_desc: "Interactively reconstruct synthetic UDS/ADAS events using synchronized GPS, sensor, and diagnostic data.",
+        proj3_demo_link: "Open live demo ↗",
+        proj3_demo_note: "Public demo using synthetic sample data. Please do not upload real or confidential data. The free service may take a moment to wake after inactivity.",
         cnt_kicker: "Collaboration & Contact",
         cnt_title: "Open to new challenges in Data & Operational Analytics",
         cnt_desc: "Open to new opportunities on-site, hybrid or remote – including internationally, with a willingness to relocate for the right challenge.",
@@ -1844,34 +1952,49 @@
         tl1_period: "Ene. 2023 – Actualidad · Múnich",
         tl1_role: "Specialist Data Governance & Transformation (Data Analyst)",
         tl1_b1: "Análisis de grandes volúmenes de datos de vehículos, diagnóstico (UDS, OBD) y sensores con Python, SQL y Excel para detectar anomalías y causas raíz.",
-        tl1_b2: "Desarrollo de flujos automatizados, scripts asistidos por IA (GitHub Copilot) y soluciones en la nube (AWS) para optimizar reportes.",
-        tl1_b3: "Implementación de marcos de gobernanza y calidad de datos para garantizar flujos fiables en equipos de ingeniería y analítica.",
-        tl2_period: "Oct. 2012 – Dic. 2022 · Múnich",
+        tl1_b2: "Desarrollo de flujos automatizados de análisis, scripts asistidos por IA (GitHub Copilot) y funciones en la nube (AWS) para agilizar el análisis de causas raíz y los informes.",
+        tl1_b3: "Optimización de pipelines de datos, calibración y estrategias de parametrización en sistemas técnicos complejos.",
+        tl1_b4: "Implantación de marcos de gobernanza y calidad de datos para garantizar flujos de alta calidad en equipos de ingeniería y analítica.",
+        tl1_b5: "Colaboración transversal con equipos de pruebas, desarrollo y operaciones para convertir datos técnicos complejos en conclusiones prácticas.",
+        tl2_period: "Oct. 2012 – Dic. 2022 · Área metropolitana de Múnich · Presencial",
         tl2_role: "Test & Validation Engineer",
         tl2_b1: "Validación y pruebas de vehículos completos y sistemas de tren motriz en condiciones reales y climáticas extremas.",
         tl2_b2: "Análisis de causa raíz mediante ensayos estructurados, tecnología de medición (ETAS INCA, CANape) y evaluación de datos.",
         tl2_b3: "Ingeniero responsable de pruebas internacionales de vehículos en Europa, incluyendo planificación, coordinación y ejecución.",
-        tl3_period: "Ago. 2010 – Sep. 2012 · Región de Stuttgart",
+        tl3_period: "Ago. 2010 – Sep. 2012 · Stuttgart y alrededores",
         tl3_role: "Development & Test Engineer",
         tl3_b1: "Desarrollo y validación de transmisiones de doble embrague en bancos de pruebas y en vehículos.",
         tl3_b2: "Análisis global de causa raíz de incidencias de campo utilizando datos de diagnóstico y medición.",
-        tl4_period: "Jun. 2006 – Jul. 2010 · Múnich",
+        tl3_b3: "Realización de pruebas de vehículos en condiciones climáticas extremas.",
+        tl4_period: "Jun. 2006 – Jul. 2010 · Área metropolitana de Múnich · Presencial",
         tl4_role: "Test Engineer",
-        tl4_b1: "Pruebas de vehículo completo enfocadas en tren motriz, durabilidad, fiabilidad y refrigeración.",
+        tl4_b1: "Pruebas de vehículo completo centradas en tren motriz/transmisión, durabilidad, fiabilidad, confort y refrigeración.",
         tl4_b2: "Ejecución de programas de resistencia y clima extremo, incluyendo adquisición y evaluación de datos de medición.",
-        tl5_period: "2001 – 2006 · Osnabrück y Stuttgart",
+        tl5_period: "2001 – 2006 · Osnabrück",
         tl5_role: "Dipl.-Ing. (FH) Ingeniería Automotriz",
-        tl5_company: "Universidad de Ciencias Aplicadas de Osnabrück (incl. prácticas en Daimler AG)",
+        tl5_company: "Universidad de Ciencias Aplicadas de Osnabrück",
         tl5_b1: "Tesis de diploma en cooperación con Schimmelpfennig & Becke: desarrollo de una suspensión independiente para remolques con excitación externa.",
-        tl5_b2: "Prácticas de ingeniería en Daimler AG (Stuttgart): ensayos de durabilidad y adquisición de datos en vehículos y bancos de pruebas.",
-        tl6_period: "1995 – 2001 · Gütersloh / Verl",
-        tl6_role: "Formación y práctica como Mecánico Automotriz y Operador CNC",
-        tl6_b1: "Base práctica en diagnóstico, mantenimiento y reparación de turismos, vehículos comerciales, autobuses y maquinaria de precisión.",
+        tl6_period: "Ene. 2004 – Ago. 2004 · Región de Stuttgart",
+        tl6_role: "Engineering Trainee",
+        tl6_b1: "Pruebas de durabilidad de vehículos y adquisición de datos de medición en vehículos de ensayo y bancos de pruebas.",
+        tl7_period: "Abr. 2001 – Ago. 2001 · Verl",
+        tl7_role: "Operador CNC",
+        tl7_b1: "Manejo y configuración de maquinaria CNC de precisión.",
+        tl8_period: "Feb. 2001 – Mar. 2001 · Gütersloh",
+        tl8_role: "Mecánico",
+        tl8_b1: "Reparación, mantenimiento y revisión de motocicletas.",
+        tl9_period: "Feb. 1999 – Feb. 2001 · Gütersloh",
+        tl9_role: "Mecánico de automóviles",
+        tl9_b1: "Mantenimiento, diagnóstico y reparación de vehículos comerciales y autobuses municipales.",
+        tl10_period: "Sep. 1995 – Ene. 1999 · Gütersloh",
+        tl10_role: "Aprendiz de mecánico de automóviles",
+        tl10_b1: "Formación profesional como mecánico de automóviles.",
         proj_kicker: "Portafolio y Casos de Estudio",
         proj_title: "Tres perspectivas. Un enfoque: comprender los datos.",
-        proj_desc: "Casos de estudio previstos con datos sintéticos, desde ingeniería y diagnóstico vehicular hasta operaciones aeroportuarias.",
+        proj_desc: "Dos casos de estudio están previstos; además, ya hay una demo interactiva de reconstrucción de eventos con datos sintéticos.",
         proj_image_note: "Imágenes ilustrativas generadas con IA",
         proj_status: "Previsto · Caso de estudio",
+        proj3_status: "Demo en vivo · Prototipo",
         proj_details: "Ver idea del proyecto",
         proj1_title: "Motor eléctrico BEV: envejecimiento térmico",
         proj1_desc: "Utilizar telemetría de flotas para estudiar distribuciones de temperatura y el envejecimiento térmico del aislamiento de los devanados.",
@@ -1880,8 +2003,9 @@
         proj2_desc: "Analizar los procesos en tierra y la propagación de retrasos en un aeropuerto simulado.",
         proj2_detail: "Previsto: movimientos de vuelo simulados, análisis de cuellos de botella e indicadores, y un dashboard para evaluar los procesos en tierra.",
         proj3_title: "UDS y ADAS: reconstrucción de eventos",
-        proj3_desc: "Combinar datos de diagnóstico y sensores para reconstruir un evento crítico de frenado.",
-        proj3_detail: "Previsto: decodificar respuestas UDS sintéticas y analizarlas junto con datos de sensores en una cronología, incluidos los límites físicos.",
+        proj3_desc: "Reconstrucción interactiva de eventos UDS/ADAS sintéticos con datos sincronizados de GPS, sensores y diagnóstico.",
+        proj3_demo_link: "Abrir demo en vivo ↗",
+        proj3_demo_note: "Demo pública con datos de ejemplo sintéticos. No subas datos reales ni confidenciales. El servicio gratuito puede tardar un momento en activarse tras un periodo de inactividad.",
         cnt_kicker: "Colaboración y Contacto",
         cnt_title: "Abierto a nuevos retos en Data & Operational Analytics",
         cnt_desc: "Abierto a nuevos retos presenciales, híbridos o remotos, también a nivel internacional y dispuesto a trasladarme por el desafío adecuado.",
